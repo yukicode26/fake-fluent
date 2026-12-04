@@ -1,6 +1,427 @@
 # Project progress
 
-## Current status
+## FAKE FLUENT — final portfolio approval and pre-commit preparation, 4 December 2026
+
+**Final human approval: completed portfolio project, formally approved by the project owner on 4 December 2026.** The approved One Rice Ball production design, curriculum, artwork and learning interactions are accepted. No commit, push or deployment has been performed.
+
+- **Approval scope:** independent senior frontend review completed; its four confirmed defects were corrected (stale Eat transitions, missing audio cancellation, global number shortcuts, practice focus loss). Targeted tests passed. The owner has now reviewed and accepted the final application, including the documented Firefox native speech limitation and remaining unverified items.
+- **Accepted verification evidence:** last production runs passed 1,103 layout/interaction/stall checks in each of Chromium, Firefox and Playwright WebKit. Chromium/WebKit passed native speech (1,106 assertions each); Firefox's strict native cancel/replay gate still failed, while real watchdog recovery passed. All 12 reference comparisons had 0.000% changed pixels; standard suite/coverage passed 117 tests across 31 files and targeted stories passed 15 per engine. These are the preceding fresh runs, not measurements rerun merely by this approval entry.
+- **Accepted audio behaviour:** a stalled request receives a 12-second total deadline, accessible another-browser guidance and no further native audio requests for that page visit. Non-audio learning remains available. **The native Firefox issue is not resolved; its strict failing gate is unchanged.** The closely matching upstream report is not proof of the same root cause.
+- **Accepted limits:** retail Firefox and other OS/device voice combinations, physical iOS Safari/Android, manual screen-reader checks, fresh cross-device pronunciation and remote CI are unverified. Playwright WebKit is not physical iOS Safari. Historical intermittent curriculum failure remains open and unexplained. Known development dependency risks remain recorded in DEPENDENCY_REVIEW.md.
+- **Pre-commit documentation:** README now introduces the approved portfolio application, supported capabilities, commands, accepted native Firefox failure, public/reference checks and local-only historical checks. ROADMAP marks Phase 4.7 complete. Two personal temporary paths in the non-frozen AUDIO-CHECKLIST were redacted without changing their diagnostic meaning; reference README clarifies omitted private-only history. `docs/COMMIT-ALLOWLIST.txt` is the durable pending-change list. No application/test/verification-script, dependency, CI, artwork, font or curriculum change this turn.
+- **Final selection:** **181 pending files = 6 modified tracked + 175 new**; with the unchanged tracked base, **258 files** in the resulting checkout, including CI, package-lock, configs and shared components. Compared with the previous 183-entry list: add README and the durable selection list; exclude `voice-compare.html`, the historical private-recording `curriculum.html`/`.tsx`, and `verify-curriculum.mjs` (net −2). Those files and all original local archives are retained. The historical intermittent curriculum failure is still explicitly documented, not marked passed or resolved. **65 other untracked files** are outside this selection; private recordings are additionally ignored. No blanket staging or discard operation.
+- **Reference completeness:** included import/font/HTML-URL prerequisites resolve in the proposed tree; no public verification script requires a private recording. The approved `curriculum-wakaranai` reference, content layers, frozen manifest, necessary screenshots and the three earlier phrase/hook dependencies are included. Storybook manifest template strings were assessed through its successful build rather than treated as literal relative imports. The excluded historical curriculum checks still require private archives and were not rerun or presented as public-checkout tests.
+- **Isolated reproducibility:** assembled only tracked base files plus the proposed list in `/private/tmp/fake-fluent-precommit-final`, with no .git directory, private recordings or linked working-directory node_modules. A fresh **npm ci** installed 349 existing locked packages; package/lockfile and CI bytes matched the workspace. Standard full gates passed again after removing private-only temporary copies: lint before/after both builds, standalone TypeScript, production and Storybook builds, **31 files / 117 tests**, and coverage **95.71% statements / 90.96% branches / 96.55% functions / 98.13% lines**. No dependencies were added or upgraded in this repository.
+- **Isolated production/reference verification:** Chromium production checks passed **1,102 assertions** without screenshot mode; Firefox passed **1,099 UI/stall checks**, verified real graceful recovery, then **failed its unchanged strict native cancellation/replay gate, exit 1**, as accepted. Public original/refined reference checks passed **190/209** against the isolated reference server. The isolated approved reference displayed ID 55 with no page errors or private-media requests. Four separate clean-production/reference screenshot comparisons were **0.000% different**. Prior three-engine results remain above; WebKit was not rerun in this preparation session.
+- **Generated-output investigation:** clean output filenames differed from the working build. JavaScript content was byte-identical; CSS only omitted 68 bytes of two unused utilities discovered from excluded experimental files. Four zero-difference screenshot comparisons confirmed no visible change. Reproducibility here means a working clean build and unchanged app behaviour, not identical generated filenames across different source scan sets.
+- **Integrity/privacy:** all **11 frozen hashes matched in the isolated tree**. All approved application files and local archives other than the two documented non-frozen Markdown notes retain pre-session hashes. All five recordings remain present, ignored and unmodified. Scanned the proposed tree and **83 reachable Git history blobs** for recording payloads/base64 payloads: no matches. Staging is empty. Both isolated builds have no audio files or recording references. All 87 font files and four complete OFL notices are included. Proposed text has no common secret patterns or personal absolute paths; example.com demo credentials and required public font-author credits are intentional.
+- **Audits/CI:** fresh isolated production audit **0 findings, exit 0**; full audit **2 moderate development entries, exit 1**, preserved in DEPENDENCY_REVIEW.md. Existing CI is included unchanged; no remote CI claim or run. npm ci reported unapproved install-script warnings for esbuild/fsevents; all required builds/tests succeeded without changing that policy. Existing empty-MDX/large Storybook chunk warnings remain.
+- **Execution/next:** first recorded time **10:06:15 UTC**, 4 December 2026; final preparation recorded **10:20:37 UTC** (21:20 Melbourne). Active/wait split and exact permission-dialog count unrecorded. Exact-lockfile installation and local browser/network execution in OS temp used approved escalation. No stage, commit, push, deploy, refactor, feature or archive deletion. A dependency scanner initially treated a directory URL as a file and stopped; corrected its path handling, then resolved all included public dependencies. Human design correction rounds **0**; final visual/functional acceptance is the owner's formal approval above. **Ready for the owner to select the 181 listed files in GitHub Desktop and confirm the commit step.** Recommended message: `feat: complete FAKE FLUENT portfolio project`.
+
+## FAKE FLUENT — bounded audio fallback, 4 December 2026
+
+**Current task: graceful degradation implemented and verified; waiting for final human approval with Firefox native audio still limited. No commit, push or deployment.**
+
+- **Authorised scope:** investigate Mozilla bug 2081197 and add bounded stalled-audio recovery, preserving working Chromium/WebKit, approved design/curriculum/frozen baselines and private recordings. Existing website-builder, ponytail and React guidance applied; existing public Button and status region reused. No new UI components, dependencies, external runtime APIs, paid services or browser-specific checks.
+- **Upstream evidence:** [Mozilla bug 2081197](https://bugzilla.mozilla.org/show_bug.cgi?id=2081197) describes cancellation leaving speech active, no terminal events and later speech not starting on macOS 27.0.1. The report uses Firefox 157 and Samantha; our reproduction uses Playwright Firefox 159 and Kyoko on the same OS version. The page is UNCONFIRMED and distinguishes the click-noise discussion from the event-sequence investigation. These are closely matching symptoms, **not proof of an identical internal cause**. No audible noise or engine-level root cause was established here.
+- **Finding/correction:** previous handling depended entirely on thrown errors/start/end/error events, so an engine that emitted nothing could wait forever. `speech.ts` now keeps one **12-second total request deadline**, including startup. Completion, error, cancellation, replacement and unmount clear it. Request tokens also reject an already-queued old timeout callback. Timeout invalidates callbacks before attempting native cancellation, closes the talking state and stops further native speech requests/cancellation attempts from that speaker for the page visit. No automatic retry, queue or persistent preference is added. Reload creates a fresh speaker; it is not claimed to repair the browser.
+- **Accessible recovery:** `useLearning.ts` reports startup and announces through the existing `role=status`: “Audio isn't responding in this browser. Try another browser for audio. You can still read and practise here.” Later Listen clicks repeat guidance without submitting more utterances. Reading/reveal, favourites, navigation and conversation practice remain available. A slow engine exceeding the deadline intentionally receives the same fallback.
+- **Changed files this turn:** `src/website/speech.ts`, `speech.test.ts`, `useLearning.ts`, `FakeFluent.stories.tsx`, `scripts/verify-fake-fluent.mjs`, this log and ROADMAP. No CSS/artwork/font/curriculum/shared-library/exploration/package/lockfile change. Browser Docs explain the deadline and native Firefox limit.
+- **Targeted tests:** eight additional Node cases cover never-starting/never-ending speech, exact total deadline, terminal-event cleanup, synchronous completion/failure, cancellation/replacement, already-queued stale timeout callbacks, late events and no later utterances after timeout. Three added stories cover accessible recovery before/after start, non-audio learning after failure, and cancelled deadlines not affecting newer content. Stories accelerate only the watchdog; Node fake-clock tests assert the real 12,000 ms setting. **15 website stories passed in Chromium, Firefox and WebKit**. Production checks use the actual 12-second deadline for both never-starting and never-ending engines in all three browsers.
+- **Fresh quality gates:** lint before/after builds and final reruns, standalone TypeScript, production build and Storybook build passed. Full tests and coverage: **31 files / 117 tests passed**. Overall statements/branches/functions/lines **95.71/90.96/96.55/98.13%**; website **95.12/90.27/95.94/98.03%**. The full suite was rerun after adding the explicit already-queued timeout regression; no product changes followed the builds. Actual CI workflow inspected and unchanged; no remote run.
+- **Production browser matrix:** each engine passed **1,103 layout/interaction/simulated-failure assertions**, including all 40 phrases at six widths, fonts/macrons, all four earlier corrections and actual-timing watchdog recovery. Chromium/WebKit also passed native start/end/cancel/replay, **1,106 assertions each, exit 0**. All **12** approved-reference comparisons (four per engine) were **0.000% changed pixels**; screenshots remain in OS temp.
+- **Firefox native gate remains FAILED (exit 1):** natural speech completed; cancellation still left `speaking=true`, and the next request stayed pending. After the 12-second deadline the real page announced recovery, closed its mouth and cleared the queued pending request, while the native `speaking` flag remained true. Native request count was **3 before and 3 after three extra Listen clicks**. The script asserts graceful fallback, then still asserts the original cancellation/replay condition and fails it. **No gate was removed, bypassed or weakened; no Firefox-engine fix is claimed.**
+- **Supported capabilities:** Chromium and Playwright WebKit: tested learning interactions and device speech lifecycle. Firefox: tested full non-audio learning plus bounded audio fallback; first playback may work, audio after interruption is unreliable on this tested environment. Retail Firefox, other OS/device voice combinations, physical iOS Safari, physical mobile devices and manual screen-reader/pronunciation checks remain unverified. Playwright WebKit is not physical iOS Safari.
+- **Preservation/security:** pre-session hashes verify all explorations/frozen content, five private recordings, artwork/fonts/curriculum, ignore rules and package/lockfile unchanged. All **11 frozen hashes matched**; original/refined regressions passed **190/209** and curriculum **1,344**. Recordings remain ignored and absent from index/staging/reachable history and both builds; Desktop/archive original hashes match. No build recording references or common secret-pattern matches. Production audit **0 findings, exit 0**; full audit **2 known moderate development entries, exit 1**; DEPENDENCY_REVIEW.md preserved. **Historical intermittent curriculum failure remains open and unexplained**, with diagnostics intact.
+- **Commit recommendation:** the existing explicit `/private/tmp/fake-fluent-recommended-commit.txt` allowlist still contains **183 existing files**, including these changes, production tests/fonts/OFL notices, approval/reference evidence and the three frozen reference dependencies. Excludes private recordings, Swift experiments, unrelated old exploration assets, build/coverage/dependency caches and OS-temp artifacts. Nothing staged or deleted.
+- **Execution:** first recorded **09:34:07 UTC**, 4 December 2026; final verification recorded **09:44:44 UTC** (20:44 Melbourne). Active/wait split and exact permission-dialog count unrecorded. Existing browser/network execution required approved escalation; no installation this turn. No failed product/test checks beyond the intentionally retained native Firefox gate. Standard empty-MDX/large Storybook chunk warnings and expected archived-preview 404/fallback diagnostics remain. Human design correction rounds **0**; final human acceptance pending. Next: review the stated Firefox reading-first capability and recovery message, plus retail-browser/device/pronunciation checks, then decide release approval. No commit, push or deployment without instruction.
+
+## FAKE FLUENT — final cross-browser verification, 4 December 2026
+
+**Current task: verification complete; final human approval is on hold for the confirmed Playwright Firefox native-speech cancellation/replay failure. No commit, push or deployment.**
+
+- **Authorisation:** the owner accepted the four targeted corrections and approved installing Firefox/WebKit binaries for the existing Playwright version. Installed Firefox 159.0 (revision 1572) and WebKit 27.2 (revision 2388), using Playwright **1.65.1**. Chromium is 159.0.8154.6. Host: macOS 27.0.1, build 26A434. No npm install/update, package or lockfile change.
+- **Scope/files:** extended only `scripts/verify-fake-fluent.mjs`, and updated this record/ROADMAP. No application source, CSS, curriculum, artwork, fonts, shared API, exploration or recording change (pre-session SHA-256 snapshot verified). The script now accepts `--browser=chromium|firefox|webkit`, checks kana as well as romaji, exercises simulated failure modes, and makes native cancellation/replay a separate failing gate. Screenshots and temporary browser-test configs stay in OS temp.
+- **Fresh quality gates:** lint before/after builds and final rerun, standalone TypeScript, production build and Storybook build passed. Standard full tests and coverage: **31 files / 106 tests passed**. Overall statements/branches/functions/lines **95.25/90.68/95.61/97.71%**; website **94.38/89.80/94.44/97.35%**. Targeted website stories, including all four corrections and unmount cleanup: **12/12 passed in Firefox and 12/12 in WebKit**, using temporary configs; Chromium covered by the standard suite. Actual CI workflow inspected: still Chromium-only, no remote run and no workflow changes.
+- **Production matrix:** **1,091 layout/interaction/simulated-failure assertions passed in each engine**. All 40 phrases at 320/375/390/768/1024/1440px (720 phrase/viewport states total), readable kana/romaji, no horizontal overflow, Pull/Listen/Eat, Quick persistence, favourite migration/storage, all practice scenes, keyboard/focus, normal/reduced motion, stale timers and speech events passed. Chromium/WebKit native speech gates also passed, **1,094 assertions each, exit 0**. Firefox's stronger native gate **failed, exit 1**; do not describe all browser gates as green.
+- **Visual/fonts:** desktop/mobile wrapped/revealed compared to `curriculum-wakaranai` separately in each engine: **all 12 comparisons 0.000% changed pixels**. Chromium CDP confirmed actual Figtree and Zen Maru Gothic rendering. Firefox/WebKit checked requested CSS families, loaded FontFace objects, raster independence from serif/monospace fallbacks, and distinctness from deliberate fallback rendering. These are raster/font-loading evidence, not CDP font-name evidence. FontTools was unavailable; no package was installed. Macron phrases are included in the full set. No new human visual acceptance is claimed.
+- **Confirmed compatibility issue (release gate):** Playwright Firefox with the real local Kyoko voice completes an initial utterance, but cancellation during the next utterance leaves `speaking=true` without end/error; subsequent playback remains `pending=true` without starting. The page correctly clears its status/mouth and calls native cancel. Reproduced in headless and headed Playwright Firefox after waiting 5.5 seconds, and with the raw speech API outside React/app code. The final scripted run completed its first native utterance, then failed both cancellation settlement and replay completion. Integration: `src/website/speech.ts` lines 32–34, 43 and 52; failing gate: `scripts/verify-fake-fluent.mjs` native speech section. **No workaround or application change made.** Confirm in retail Firefox on the intended OS before deciding supported audio behaviour or approving a fix. No source-level cause or audible-output conclusion is established by these observations.
+- **Native versus simulated:** Chromium and WebKit emitted real start/end events, stopped active playback and completed subsequent playback. Firefox's initial real playback completed, but its cancel/replay failed as above. Engine event observation forwards to the native API and does not synthesize results. Simulated unsupported/no-Japanese-voice/thrown-error/error-event handling passed in all engines. No new human pronunciation verification, no recording/capture/export of generated system speech. Playwright WebKit is **not physical iOS Safari verification**.
+- **Baselines/privacy:** curriculum regression passed **1,344 assertions**, original/refined checks **190/209**, all **11 frozen hashes matched**. All five private recordings are still present, byte-identical and ignored, absent from index/staging/reachable Git history. Desktop/archive originals have matching SHA-256. Both build outputs contain no audio files or private-recording references. Root-repository common secret-pattern scan found no matches. Production output has no exploration payload. **The historical intermittent curriculum failure remains open and unexplained**; diagnostics are retained.
+- **Fresh audits:** production `npm audit --omit=dev`: **0 findings, exit 0**. Full audit: **2 moderate development entries (glob/minimatch), no high/critical, exit 1**. DEPENDENCY_REVIEW.md remains authoritative for the known risk and follow-up; no forced upgrade.
+- **Repository/commit recommendation:** exact un-staged allowlist at `/private/tmp/fake-fluent-recommended-commit.txt`: **183 files**, approximately 6.6 MB. Includes `.gitignore`, production entry/website/tests/87 font files/4 OFL notices/favicon, regression script, progress/roadmap, the Claude approval/reference source and screenshots, audio COPYRIGHT text, and the three earlier phrase/hook files required by frozen hashes. Excludes every recording and Swift processing experiment, older unrelated exploration assets, node_modules, dist, storybook-static, coverage and OS-temp artifacts. Historical recording-specific curriculum checks need the private local archives and are not production CI checks. Do not use blanket staging for the entire workspace.
+- **Generated assets:** dist (~1.3 MB), storybook-static (~13 MB), coverage (~864 KB), dependency caches and OS-temp screenshots/configs are verification output, not commit content. The older `explorations/fake-fluent` archive (~21 MB except the three reference dependencies) is not needed for this production commit; retained locally. Existing unused starter SVG/icon assets and stylesheet remain candidates for later scoped cleanup, not release blockers; no files deleted.
+- **Retries/limits:** first WebKit production run stopped because a clicked button did not take keyboard focus; explicitly focused the numbered control before testing its scoped shortcut, then passed. An earlier lightweight native probe only checked UI clearing and exposed the Firefox state anomaly; strengthened it to active cancellation plus replay instead of accepting that pass as audio compatibility. Firefox Storybook DEBUG output included engine sandbox/cache/teardown warnings; 12 tests passed with exit 0 and production had no page errors. Two inspection commands initially used root-relative paths from the reference folder; repeated from repository root. Unexecuted: retail Firefox/Safari, physical iOS/Android, screen readers and remote CI. No claim that pronunciation or the intermittent failure is resolved.
+- **Execution:** first recorded time **09:19:19 UTC** on 4 December 2026 (20:19 Melbourne); final verification recorded **09:31:25 UTC** (20:31 Melbourne). Active/wait split and exact approval-dialog count unrecorded. Browser installation and browser/network runs used approved escalated execution. Existing website-builder/ponytail guidance used, no new components or design direction. Human design correction rounds **0**. Next: human verifies Firefox cancellation/replay and physical-device/assistive-technology behaviour, then decides final release approval. No further changes, commit, push or deploy without instruction.
+
+## FAKE FLUENT — approved review corrections, 4 December 2026
+
+**Current task: corrections verified locally; waiting for human review. No commit, push or deployment.**
+
+- **Authorised scope:** independent-review findings 1–4, targeted regression tests, and curriculum failure diagnostics. Preserve approved visuals, curriculum, artwork, frozen files and private recordings. No packages or browsers installed; no shared component/API change.
+- **Corrections:** Eat uses a synchronous pending-timer guard and version invalidation; navigation, effective kept-deck changes, Quick-mode changes and unmount cancel it. Removing the current kept phrase stops speech and clears reveal; practice advance/restart cancels speech and focuses the new question with its scene description. Number shortcuts require focus on a numbered learning button; arrows are scoped to the rice-ball section. Native Enter, Space and Tab remain supported. Shortcut scope is explained through accessible help and the existing legend's tooltip.
+- **Reuse:** existing public Button, numbered native controls, learning hook and speaker cancellation token. No new shared components or dependencies. Artwork, CSS, fonts, curriculum, storage schema, ID 55 and retired ID 51 are unchanged.
+- **Tests:** three new Storybook stories cover favourite removal (multiple/empty decks), repeated playback and stale events, all practice advances/restart and resulting focus, and unmount timer/audio cleanup. Existing keyboard story now covers scoped shortcuts and native activation. Production regression adds normal/reduced-motion Eat interruptions by shelf/Previous/Kept only/deck removal, repeated Eat, focus scope, audio cancellation and all scene focus transitions.
+- **Fresh verification:** lint before/after builds and final rerun, standalone TypeScript, production build and Storybook build passed. Full tests and coverage: **31 files, 106 tests passed** (focused website run: 12 stories). Overall statements/branches/functions/lines: **95.25/90.68/95.61/97.71%**; website: **94.38/89.80/94.44/97.35%**. Production Chromium regression with new targeted cases and screenshots: **843 assertions passed**. Four approved-reference comparisons (desktop/mobile, wrapped/revealed): **0.000% changed pixels**; screenshots saved in OS temp, leaving exploration screenshots unchanged.
+- **Preservation:** original/refined regressions passed **190/209** assertions; all **11 frozen hashes matched**. Snapshot comparison found no exploration changes except the authorised diagnostic script. Approved curriculum matches production exactly. All five private recordings remain byte-identical and git-ignored; Desktop original and archived original hashes match. No audio in production or Storybook output, no indexed/staged/reachable-history recording files. package.json, lockfile, ignore rules, fonts and artwork match the pre-correction snapshot. No common secret-pattern matches or new repository temporary assets found.
+- **Diagnostics:** curriculum regression logs active phase, completed count, last assertion, browser console errors/crashes and full caught errors; closes Chrome in finally and returns nonzero on failure. Its normal run passed **1,344 assertions**. Deliberately setting an unsafe local URL produced phase/context, the full page.goto error and exit **1**, as expected. This validates diagnostics, **not a fix for the historical intermittent failure**, whose cause remains unknown.
+- **Failures/retries:** initial TypeScript check found an overloaded timer-handle type in the new unmount test; narrowed to numeric browser IDs and reran successfully. The first new production test batched two native clicks in one JavaScript task, causing its reduced-motion expectation to fail; split the actions into separate browser tasks and reran all production checks successfully. Added browser/server cleanup on regression failure; stopped only the preview process left by that failed run. A preservation inspection initially used the exploration working directory with root-relative paths; reran from the repository root and confirmed preservation. These are test/tool corrections, not human design correction rounds.
+- **CI/security/limits:** actual CI workflow inspected and unchanged; no remote CI run. Known development glob/minimatch vulnerabilities remain documented in DEPENDENCY_REVIEW.md; no transitive upgrade. Existing empty-MDX and large Storybook chunk warnings remain. Firefox/WebKit executables remain absent; no screen-reader, physical-device or cross-engine validation. Speech tests are automated behaviour checks; no fresh human pronunciation approval is claimed.
+- **Execution record:** first recorded time **08:51:51 UTC**; verification recorded **08:59:22 UTC**, 4 December 2026 (19:51–19:59 Melbourne). Earlier start, active/wait split and exact permission-dialog count are unrecorded. Browser runs required sandbox networking/browser execution permission. website-builder, ponytail and React guidance used; current-task MCP Button documentation reused. Human design correction rounds: **0**; final human visual/functional acceptance of corrections: **pending**.
+- **Next:** human reviews the corrected production behaviour. No further changes, installation, commit, push or deployment without instruction.
+
+## FAKE FLUENT — Stage 5 production implementation, 4 December 2026
+
+**Current task: final human review of the production implementation. Not committed, pushed or deployed.**
+
+### Approval record
+- **4 December 2026, final human approval** by the project owner (qualified Japanese teacher): the curriculum v2 with わからない, the audio, the refined One Rice Ball design and its learning interactions. Pronunciation and voice consistency of わからない were verified by ear.
+- **Earlier approvals:**
+  - creative direction: A, One Rice Ball
+  - refined design, then frozen
+  - curriculum v2 and the English edits
+  - Figtree romaji typography exception
+  - 39/40 audio pass
+- **Rejected along the way:** わかんない in the device voice, the kanji speech input, the owner's recording (natural, but an inconsistent voice), and processed variants A, B and C. Their records are in explorations/claude-fake-fluent/AUDIO-CHECKLIST.md.
+- **Human design correction rounds during Stage 5:** 0.
+
+### Implementation
+- **Location:** `src/website/`, with `src/main.tsx` now rendering FAKE FLUENT. The showcase `App.tsx` and its story are unchanged, and no shared component or API changed.
+- **Modules:**
+  - `curriculum.ts`: the 40 approved phrases, groups, challenges and retired IDs. ID 55 is わからない; ID 51 is retired permanently.
+  - `storage.ts`: favourites and Quick mode. Legacy keys migrate by exact ID only, so 51 never becomes 55. Unreadable data is reported and not silently replaced. Blocked storage is handled.
+  - `speech.ts`: browser speech at rate 0.88 from the displayed kana. One utterance at a time; a token ignores stale events. Handles unsupported speech, no Japanese voice and engine errors.
+  - `useLearning.ts`: navigation, reveal, romaji and favourites, plus the speech wiring.
+  - Presentation: `RiceBall.tsx` (artwork), `packaging.ts` (flavours, moods, tally), `PhraseStack.tsx`, `Practice.tsx` and the `FakeFluent.tsx` page.
+- **Reuse:** the public `Button`, through `src/components`, for practice options, Listen and Next. Native buttons are styled locally for the approved tactile controls.
+- **Styles:** semantic tokens are not forced onto the approved palette, which keeps its own scoped variables. `fake-fluent.css` consolidates the four prototype stylesheets in their original cascade order.
+- **Mouth sync:** the mouth now opens on the utterance `start` event rather than at the click.
+- **Fonts:** self-hosted from Google Fonts subsets.
+  - Families: Dela Gothic One 400, Figtree 700 (romaji exception), Zen Kaku Gothic New 400/700/900 and Zen Maru Gothic 700.
+  - Only the 87 unicode-range subsets covering characters the app renders are kept (984 KB on disk). Browsers load only the subsets a page needs.
+  - All are SIL OFL 1.1; the licence texts ship in `public/fonts/`.
+  - The page makes no third-party requests.
+- **Page:** title, description, theme-colour, `color-scheme`, a new original favicon (`public/fake-fluent-icon.svg`) and a `noscript` message.
+- **Private recordings:** `.gitignore` now excludes `explorations/claude-fake-fluent/audio/**/*.m4a`. The files stay locally as archives, and `audio/COPYRIGHT.md` remains. The production build contains no audio.
+
+### Verification (fresh, local)
+- **Quality gates:**
+  - `npm run lint` passed, before and after the builds.
+  - `tsc -b` passed.
+  - `npm test`: **31 files, 103 tests passed.** This includes 26 new Node logic tests and 9 new Storybook interaction stories with axe `a11y: error`.
+  - `npm run test:coverage`: same results. All files 95.25% statements, 97.62% lines; `src/website` 94.3% statements, 97.17% lines.
+  - `npm run build` passed; `dist` is 1.3 MB. `npm run build-storybook` passed. `git diff --check` passed.
+- **Production browser regression:** `scripts/verify-fake-fluent.mjs --shots` passed **801 assertions** in Chromium against `vite preview`. It covers:
+  - the build: no audio or exploration files, local fonts with OFL texts, no Google URLs, metadata
+  - all 40 phrases × 6 widths: fit, kana on one line, readable sizes, romaji drawn only in Figtree (checked through DevTools)
+  - each phrase speaks its kana; no overflow
+  - the mouth opens on start and closes on end
+  - navigation silences speech
+  - Eat under 600 ms with motion on
+  - modifier keys are ignored
+  - Quick mode persists
+  - favourites migration (0 and 55 kept, 51 dropped; legacy key untouched) and unreadable storage
+  - all three practice scenes
+  - no errors or external requests
+- **Visual comparison** with the approved reference (curriculum-wakaranai.html) at 1440×900 and 390×844, wrapped and revealed: **0.000% of pixels differ.** The detector was sanity-checked on different states (85% differ). Screenshots are at `explorations/claude-fake-fluent/previews/production-*.png`.
+- **Exploration baselines:** verify (190), verify-refined (209) and verify-curriculum (1,344) passed. `approved-refined.sha256`: all OK.
+- **Retries:**
+  - Story selectors were too broad or too strict: a duplicate "See you!" name, a counter text split across nodes, and the counter format.
+  - `toBeVisible` was replaced during entry animations.
+  - The logo `aria-label` caused an axe label/content mismatch and was removed.
+  - TypeScript `erasableSyntaxOnly` rejected parameter properties in test fakes.
+  - The verify script decoded a URL path wrongly.
+  - verify-curriculum failed once with no assertion output and passed on an immediate rerun. Treat it as intermittent.
+- **Not run or not verified:**
+  - Firefox and WebKit: the Playwright browsers are not installed, and installing them needs approval. The Safari and Firefox apps exist but were not automated.
+  - Screen readers and physical mobile devices.
+  - Remote CI.
+  - Storybook MCP was not used this session; APIs were checked in source.
+
+### Lessons learned
+- Approving content and audio before production prevented rework. A phrase choice solved the voice inconsistency that audio processing could not.
+- Check licences early: macOS system voices cannot be redistributed, which ruled out generated clips straight away.
+- Prototype duplication kept review isolated. Production consolidates it by injecting storage and speech, which also made the logic testable in Node and Storybook.
+- Verify glyphs by the font actually drawn (DevTools platform fonts), not by CSS. Measure line wrapping by text line boxes, not element height. Wait for servers to be ready before driving them.
+- **Timing:** Stage 5 ran from about 07:20 to 08:30 UTC on 4 December 2026 (approximate). The active/waiting split was not recorded.
+
+### Next
+The owner reviews production at `npm run dev` or `npm run preview`. Optionally approve installing the Playwright Firefox and WebKit browsers. Then commit (suggested message: `feat: FAKE FLUENT One Rice Ball production app`), push and run remote CI.
+
+## FAKE FLUENT — わからない candidate preview, 4 December 2026
+
+**Current task: the owner listens to the わからない candidate. Production implementation not started.**
+
+- **Pass 4 (owner):** variations A, B and C were rejected, and voice processing has stopped.
+- **Candidate:** `content-v2-wakaranai.ts` replaces only ID 51 with わからない.
+  - It gets **new ID 55**, because it is a different expression. ID 51 is retired and not reused.
+  - Romaji: Wakaranai. The note is updated. The English ("I don't understand.") and the joke are unchanged.
+  - Audio is device speech, like the other 39 phrases.
+- **New files:** `curriculum-wakaranai.html` and `.tsx`. The candidate has its own favourites key, seeded from v2, so 51 is not carried over and the v2 key is untouched.
+- **Code changes:**
+  - `CurriculumPreview.tsx` now exports `createPreview(content)`, so both previews share one component. The design and interactions are unchanged.
+  - The owner's recording moved from the content layer to the v2 entry (`curriculum.tsx`), so the candidate bundle has no audio. `content-v2.ts` now holds text data only.
+- **Fresh checks:**
+  - 1,344 curriculum assertions passed, including the new candidate checks:
+    - data: same 39 objects, 51 retired, 55 new and not in v1 or v2
+    - display and note
+    - device speech, with no clip requested
+    - fits on one line at six widths
+    - favourites isolation
+  - verify-refined (209) and verify (190) passed.
+  - Lint, `tsc -b`, the strict type check (three entries) and the frozen hashes passed.
+  - **Four-entry build:** only the v2 entry's chunks reference the m4a. The built candidate, served locally, speaks わからない。, the mouth is synced, and there are no media requests or errors.
+  - A first served-build check timed out because the local server was still starting. It passed on retry.
+- **Unchanged:** all recordings and the original are preserved, with hashes unchanged.
+- **Not verified:** how わからない sounds (owner listening, pass 5).
+- No packages, commit, push or deploy.
+
+## FAKE FLUENT — わかんない voice-consistency variations, 4 December 2026
+
+**Current task: owner chooses A, B or C, or keeps the current clip. Production implementation not started.**
+
+- **Owner feedback:** the recording's pronunciation is natural, but its voice differs from the other 39 phrases.
+- **Analysis** against a local Kyoko stand-in, not stored in the project:
+  - Pitch is already similar (222 Hz vs 206 Hz).
+  - The recording is darker (centroid 290 Hz vs 490 Hz), with more lows and about 10 dB less 3–8 kHz presence.
+  - It is slightly slower.
+  - It is less peaky, so no compression is needed.
+- **Variations:** rendered with built-in AVAudioUnitTimePitch and AVAudioUnitEQ from the untouched original, then level-matched. No new tools were installed and no Apple voice was used.
+  - A: subtle, EQ only.
+  - B: moderate, EQ, −60 cents, ×1.05. Closest measured match.
+  - C: stronger, EQ with top roll-off, −120 cents, ×1.10.
+- **Comparison page:** `voice-compare.html` plays the device voice for たぶん and ちょっとまって, the original, the current clip and A, B and C, each with an in-context sequence. Checked in Chrome: all 5 clips decode, the context sequence runs, no overflow at 390 px, no errors.
+- **Unchanged:** the app still plays the current clip (hash unchanged). The original on the Desktop is unchanged. The other 39 phrases and the design are untouched.
+- **Checks:** 1,287 curriculum assertions, lint and frozen hashes all passed.
+- **Limitations:** no true formant shift; EQ approximates timbre; room noise rises with gain; the stand-in may differ from the browser voice.
+- No packages, commit, push or deploy.
+
+## FAKE FLUENT — owner recording for わかんない, 4 December 2026
+
+**Current task: owner listening approval of ID 51 (pass 3). Production implementation not started.**
+
+- **The recording:**
+  - The owner supplied `~/Desktop/51-wakannai.m4a.m4a`, saved with a doubled extension. It is still unchanged on the Desktop (SHA-256 checked).
+  - An identical copy is at `audio/source/51-wakannai.original.m4a`.
+  - The processed clip is at `audio/51-wakannai.m4a`: trimmed 0.30–1.30 s, 40 ms fade-in, 120 ms fade-out, DC removed, fixed +12.8 dB gain, AAC.
+  - Speech RMS is matched to the Kyoko stand-in at −23.5 dBFS, peak −13 dBFS. No noise reduction or compression.
+- **Rights:** copyright © 2026 the project owner, all rights reserved. Permission granted for use in FAKE FLUENT, including commercial use and distribution. No open-source licence. Documented in `audio/COPYRIGHT.md` and AUDIO-CHECKLIST.md.
+- **Build compatibility:** `content-v2.ts` now refers to the clip with `new URL(..., import.meta.url)`, so Vite emits it as a hashed asset. The original is not bundled.
+- **Fresh checks:**
+  - **Curriculum:** 1,287 assertions passed, now run in Google Chrome so the real AAC clip decodes. They cover:
+    - the real clip plays and lasts about 1.0 s
+    - the mouth opens while it plays and closes when it ends
+    - repeated presses don't overlap
+    - navigation stops the clip
+    - a missing file falls back to device speech
+    - the other 39 phrases are unchanged
+  - **Production build:** I served the built output locally. The clip was served with status 200 (`audio/mp4a-latm`) and played for 1.05 s, the mouth was synced and there were no page errors.
+  - verify-refined (209) and verify (190) passed.
+  - Lint, `tsc -b`, the strict type check and the frozen hashes passed.
+  - Not run: full `npm test`, coverage, and the production and Storybook builds of the repository app.
+- **Not verified:** perceived loudness compared with the browser voice the owner used. That needs the owner's ear.
+- No packages, commit, push or deploy.
+- **Time:** start ~03:50 UTC; finish 04:15 UTC (approx.).
+
+## FAKE FLUENT — recorded clip for わかんない, 4 December 2026
+
+**Current task: the owner supplies and approves a recording of ID 51. Production implementation not started.**
+
+- **Pass 2 (owner):** the kanji speech input 分かんない。 still sounded unnatural. That fix was rejected and removed.
+- **Local voice investigation:**
+  - macOS Kyoko produces わかんない。 with no measurable gap.
+  - However, the macOS SLA §F limits System Voices to personal, non-commercial use and forbids recording, publishing or redistribution. Generated audio is therefore unsuitable for the project.
+  - Two diagnostic samples are kept outside the repository only, in the scratchpad.
+  - No paid or external services were used.
+- **Recorded-clip playback for ID 51 only:**
+  - `content-v2.ts` gains an optional `audio` path, set only on ID 51.
+  - The preview hook plays the clip with one playback at a time. A token guard ignores stale end and error events.
+  - The mouth opens on the `playing` event and closes on `ended`.
+  - Navigation and other phrases stop the clip.
+  - A missing or broken file falls back to device speech.
+  - The other 39 phrases keep device speech; only stale-callback protection was added.
+  - The displayed kana, romaji, English and ID are unchanged, and the frozen files are untouched.
+- **Waiting on the owner:** the recording at `audio/51-wakannai.m4a`, plus licence confirmation. Recording steps and a source/licence record are in AUDIO-CHECKLIST.md.
+- **Fresh checks:**
+  - 1,286 curriculum assertions passed. They use a generated test tone, not speech, and cover:
+    - the clip plays instead of device speech
+    - the mouth opens while it plays and closes when it ends
+    - repeated presses never overlap
+    - navigation stops the clip
+    - switching to device speech still works
+    - a missing file falls back to device speech
+    - the other 39 phrases still speak their kana
+  - verify-refined (209) and verify (190) passed.
+  - Lint, `tsc -b`, the strict type check, the three-entry build and the frozen hashes passed.
+  - Not run: full `npm test`, coverage, and the production and Storybook builds.
+- **Production note:** the Vite build does not copy `audio/`. Production must serve the clip as a static asset.
+- **Not verified:** audio quality. Only the owner's listening counts.
+- No packages, commit, push or deploy.
+- **Time:** start ~03:31 UTC; finish 03:40 UTC (approx.).
+
+## FAKE FLUENT — わかんない audio correction, 4 December 2026
+
+**Current task: the owner re-listens to ID 51. Production implementation not started.**
+
+- **Human listening pass 1 (owner):** 39 of 40 phrases acceptable. わかんない (ID 51) sounded like "わ、かんない", with an unnatural pause. The device, browser and voice were not recorded.
+- **Investigation:**
+  - The input was the displayed kana. The rate (0.88) and voice choice (first `ja` voice) are global.
+  - Waveform silence analysis of macOS `say -v Kyoko` showed no gap over 50 ms for any spelling, so the fault is specific to the voice used. No other Japanese voices are installed locally, and I could not listen myself.
+  - Likely cause: the engine's word analysis splits the hiragana after わ.
+- **Targeted fix:**
+  - Added an optional, never-displayed `speech` field to the v2 content type. ID 51 alone speaks `分かんない。`: same word, same reading, with the kanji anchoring 分かる.
+  - The displayed kana, romaji, English, ID, voice and rate are unchanged. わからない was not used.
+  - The other 39 phrases are unchanged, and a check asserts each one still speaks exactly its displayed kana.
+- **AUDIO-CHECKLIST.md:** records the pass 1 results, the investigation and the fix. Pass 2 (re-listen to ID 51) is pending.
+- **Fresh checks:**
+  - 1,273 curriculum assertions passed, now including the speech input and displayed kana for all 40 phrases, plus verify-refined (209) and verify (190).
+  - Lint, `tsc -b`, the strict exploration type check and the isolated three-entry build passed.
+  - Frozen hashes: all OK.
+  - Not run: full `npm test`, coverage, and the production and Storybook builds (no `src` change).
+- **Audio quality is not verified by automated checks.** Only the owner's listening counts.
+- No packages, commit, push or deploy.
+- **Time:** start ~03:05 UTC; finish 03:30 UTC (approx.).
+
+## FAKE FLUENT — curriculum v2 final adjustments, 4 December 2026
+
+**Current task: final human approval of curriculum v2. Production implementation not started.**
+
+- **Owner decisions:** いいなあ is now "Lucky you!" and たぶん is "Probably.". まあまあ "Not bad.", まじで "Seriously?" and めんどくさい "What a pain." are kept; slang is retained as part of the brand personality. The usage notes are kept, with two trimmed so they don't repeat the new English.
+- **Approved typography exception (educational accuracy, not a redesign):**
+  - Romaji in the preview now uses Figtree 700, via a one-rule `curriculum.css` and the existing Google Fonts request.
+  - Figtree is licensed under SIL OFL 1.1, checked in google/fonts METADATA.pb and OFL.txt. No package was added.
+  - The hiragana font, sizes, colours and layout are unchanged, and the frozen files are untouched (`shasum -c` all OK).
+  - It was chosen from 7 rendered candidates because it has native ā and ō and matching proportions.
+- **Glyph verification:**
+  - Chrome DevTools reports Figtree as the only font drawing the romaji for all 40 phrases at 320, 375, 390, 768, 1024 and 1440 px, and in the practice choices.
+  - The 10 macron phrases at every width were inspected visually (contact sheet, plus a 4× zoom).
+- **Audio:** added `AUDIO-CHECKLIST.md`, a manual checklist for all 40 phrases covering naturalness, vowel length, rhythm and intonation. Listening has **not been done**. The automated checks only prove that the kana is sent to a stubbed voice.
+- **Fresh checks:**
+  - 1,192 curriculum assertions passed, plus verify-refined (209) and verify (190).
+  - Lint, `tsc -b`, the strict exploration type check and the isolated three-entry preview build passed.
+  - Not run: full `npm test`, coverage, and the production and Storybook builds (no `src` change).
+- **Not verified:** Safari, iOS and Firefox rendering; the audio itself.
+- **Unchanged:** stable IDs, favourites migration and the approved interactions.
+- No packages, commit, push or deploy. Human design correction rounds: 0. Typography exception approved by the owner.
+- **Time:** start 2026-12-04 ~02:25 UTC; finish 02:50 UTC (approx.).
+
+## FAKE FLUENT — curriculum v2 content layer, 4 December 2026
+
+**Current task: final human content approval of curriculum v2.** Production implementation has not started.
+
+- The user completed the educational review and agreed a simpler curriculum: 40 casual phrases for friends in four groups (Hello & Goodbye, Fake a Conversation, Feel Something, Survive the Conversation). [CURRICULUM-V2.md](../explorations/claude-fake-fluent/CURRICULUM-V2.md).
+- **Content layer:** `content-v2.ts` is separate and versioned, and the v1 data is unchanged. IDs are stable:
+  - 25 unchanged expressions keep their v1 IDs.
+  - 15 new expressions use IDs 40–54. This includes わかんない and もういっかい, which replace different Japanese.
+  - The 15 dropped v1 IDs are retired.
+  - Preview favourites use a new v2 key, seeded from v1 and filtered to IDs that still exist. The v1 key is read only.
+- **Content changes:**
+  - Notes and jokes are written for all 40 phrases. The v1 humour is preserved where the phrase was kept.
+  - Every CONTENT-REVIEW finding is addressed.
+  - The three challenges are updated. Correct feedback shows kana and romaji, and the wrong-answer text is "Not this one…".
+  - One deviation from the brief, for approval: まあまあ is glossed "Not bad." instead of "Pretty good.".
+- **Preview:** `curriculum.html` and `CurriculumPreview.tsx` copy the frozen component with the data swapped. The design and interaction model are unchanged, and no features were added.
+- **Fresh checks:**
+  - **950 curriculum assertions** passed in Chromium:
+    - frozen hashes
+    - data integrity: hiragana only, romaji form, ID stability, challenge IDs
+    - reveal, audio and practice feedback
+    - all 40 phrases fit on the seaweed, with kana on one line, at 320, 375, 390, 768, 1024 and 1440 px
+    - favourites migration
+  - verify-refined (209) and verify (190) still pass.
+  - Repository lint, `tsc -b`, the strict exploration type check and an isolated three-entry Vite build passed.
+  - `shasum -c` on `approved-refined.sha256`: all OK.
+- **Retries:**
+  - The single-line kana check first used element height. That was inflated by mixed-font line boxes and gave false failures. It was replaced with a text-range line count, which was confirmed to detect a real wrap in v1.
+  - An `await` precedence slip in the test was fixed.
+  - The tagline was shortened to "Casual Japanese for friends" after the mobile screenshot showed it wrapping onto three lines.
+- **Concern found (pre-existing in the approved design):** Zen Kaku Gothic New lacks precomposed ā and ō, so romaji macrons render misplaced. It is confirmed in the approved `refined.html` too. It is not fixed, because the design is frozen; a font fix is proposed for production.
+- **Not verified:** audible intonation and pitch; Safari and Firefox rendering.
+- **Not run:** full `npm test`, coverage, and the production and Storybook builds (no `src` change).
+- No packages, commit, push or deploy. Human design correction rounds: 0.
+- **Time:** start 2026-12-04 ~01:00 UTC; finish 02:20 UTC (approx.).
+
+## FAKE FLUENT — refined A approved; Stage 4 content review, 4 December 2026
+
+**Current task: human educational content review. Production implementation not started.**
+
+- **Creative-direction approval:** the user reviewed refined A (One Rice Ball) on desktop and mobile, including audio, readability, repeated interactions and Quick mode, and approved the design.
+- **Freeze:** the visual design and interaction model are frozen. `explorations/claude-fake-fluent/approved-refined.sha256` records 11 SHA-256 hashes covering:
+  - the refined entry files and components
+  - the shared kit and CSS
+  - the round-two and original phrase data, and `useLearning.ts`
+
+  Fresh `shasum -c`: all OK. Final visual acceptance of the production implementation is still to come.
+- **Stage 4 review:** added [CONTENT-REVIEW.md](../explorations/claude-fake-fluent/CONTENT-REVIEW.md). It contains:
+  - the effective 40 phrases (ID, English, hiragana, Hepburn romaji, usage, humour), extracted by script from the round-two data
+  - the 5 round-two note overrides
+  - the 3 challenges with their choices, answers and feedback
+  - findings: high for なるほど and しらない; medium for うそ, げんき as "How are you?", the narrowed あつい note, register labelling, unspaced long kana and pitch/intonation from kana-only speech; low for romaji word division and copy polish
+  - separate suggested improvements
+- **Phrase data:** not modified. All suggestions are unapplied. No katakana is needed.
+- **Not verified:** audible pitch and intonation; native-speaker or teacher judgement (pending owner review).
+- **Not run:** lint, type checks and builds, because only docs and a hash list were added. No packages, commit, push or deploy. Human design correction rounds: 0.
+- **Time:** start 2026-12-04 00:45 UTC (approx.); finish 00:55 UTC (approx.).
+
+## FAKE FLUENT — A One Rice Ball refined, 4 December 2026
+
+**Current task: human review of refined A beside the unchanged baseline.** The user selected A (creative direction chosen; refinement not yet approved). Production implementation not started. [README section](../explorations/claude-fake-fluent/README.md#a-refined--4-december-2026).
+
+- Separate refined.html entry, OnigiriRefined.tsx, override layer onigiri-refined.css, RiceCompare.tsx, verify-refined.mjs. Baseline files match their pre-refinement SHA-256 hashes (12/12, including the onigiri preview PNGs).
+- Added four flavour colourways, phrase-matched facial expressions, Zen Maru Gothic kana with larger upright romaji, a faster eat loop (~340ms), an optional remembered quick mode, keys 1/2/3/←/→ and a humorous eaten tally. Content, ritual, controls and humour preserved.
+- Fresh checks: **209 refined assertions** (baseline hashes, reveal/romaji/audio/sticker/eat, keys, quick mode and persistence, shelf, practice, all 40 phrases fitting the seaweed at 320/390px with kana ≥17px and romaji ≥14px, five widths, eat <600ms with motion, comparison, untouched original route) and **190 original assertions** passed in Chromium. Repository lint, tsc -b, strict exploration type check and a two-entry isolated Vite build passed. Full tests/coverage, production and Storybook builds not rerun (no src change); no remote CI.
+- Retries: skip-link Tab assertion depended on the browser's click focus start point (replaced with a DOM-order check); long phrases overflowed the seaweed at 320px (tighter leading); short これ、なに？ wrapped (smaller short-phrase size); first flavour shifted so No. 08 stays salmon; reduced-motion reveal delay removed. Human design correction rounds this task: 0. Audible audio, screen readers, non-Chromium and teacher review unverified. No packages, commit, push or deploy.
+- Start **2026-12-03 22:55:36 UTC**; finish **23:03 UTC** (approx.; dev server on 5180).
+
+## FAKE FLUENT — Claude explorations A–C, 3 December 2026
+
+**Current task: human creative review of three new concepts by Claude.** No direction approved; Codex explorations A–G untouched. [README and preview URLs](../explorations/claude-fake-fluent/README.md).
+
+- New, isolated in explorations/claude-fake-fluent: A One Rice Ball (konbini onigiri, numbered pull-tab ritual), B The Lift (Shōwa department-store elevator, 40 floors/7 departments, doors as reveal), C The Daily Fake (tear-off calendar, torn-page pile, circled days). Comparison page shows live scaled desktop (1440) and mobile (390) previews.
+- Same 40 phrases and learning behaviour reused read-only from round-two phrases.ts/useLearning.ts (hiragana → default romaji → English, audio, favourites, three-scene practice). Public Button reused in practice; tactile controls are local native buttons. Original SVG/CSS art; Google Fonts with fallbacks. Storybook MCP unavailable this session; Button API verified in source.
+- Fresh checks: **190 Chromium assertions passed** (verify.mjs; all 40 phrases fit at 320px; five widths; reduced motion; speech stubbed). Repository lint, tsc -b, strict exploration type check and isolated Vite build passed. Full tests/coverage, production and Storybook builds **not rerun** (no src change). No remote CI.
+- Retries: duplicate floor accessible names broke a locator (renamed remembered-floor buttons); low-specificity fix for invisible Tear button text; indicator truncation and calendar shadow/heading self-review fixes. Human design correction rounds: 0. Audible output, screen readers, non-Chromium and teacher review unverified. No packages, commit, push or deploy.
+- Start **2026-12-03 10:35:07 UTC**; finish **10:47:36 UTC** (dev server left running on port 5180).
+
+## FAKE FLUENT — beginner speaking presentation, 3 December 2026
+
+**Current task completed: apply beginner-friendly presentation to D–G only.** Creative approval remains pending; A–C and production source remain preserved. [Updated prototypes and policy](../explorations/fake-fluent/README.md).
+
+- Added an exploration-local kana presentation of the same 40 expressions with stable IDs. Revealed phrases, live product labels and practice options use one component: hiragana → default Hepburn romaji → short English. Romaji on/off controls all three surfaces together. No current phrase needs katakana; the renderer preserves supplied kana rather than converting scripts automatically.
+- Removed unexplained Japanese from brief usage notes and answer feedback; jokes remain separate under AN ASIDE. Phrase audio now uses kana; conversation choices each have their own Japanese Listen button. G's actual live package labels carry the language stack; high-contrast paper labels preserve readability.
+- Fresh checks: **1,024 Chromium assertions passed** across seven routes; all 40 expressions in each new world checked at 320px for no kanji, romaji below Japanese, English and fit. Default/hide/restore romaji across surfaces, audio feedback, existing navigation/favourites/challenge flows and A–C hashes checked. Five widths verified; desktop/mobile/revealed-mobile previews and seven-world comparison refreshed and visually reviewed.
+- Fresh repository lint before/after isolated build, repository tsc -b, strict exploration type check and isolated Vite build passed. Full starter tests/coverage and production/Storybook builds were **not rerun**; the passing 68-test round-two results below remain an earlier baseline. Source/CI/API preservation checked separately; no remote CI run.
+- Reused public Button and existing local controls; no shared API, production src, package or artwork changes. Storybook Docs/source already verified for the unchanged API. No new dependencies, commit, push or deployment. Modified-Hepburn policy cross-checked with the Library of Congress table linked in the exploration README; teacher review and audible output remain unverified.
+- Retry: adding per-choice audio made the old broad audio-button locator ambiguous; narrowed it to the existing exact accessible name, then passed. Package-label sizing/contrast refined during self-review; no human art-direction correction or approval round added. Browser execution needed the existing sandbox permission; no product-scope approval requested.
+- Start **2026-12-03 10:16:20 UTC** (21:16:20 Melbourne). Finish **2026-12-03 10:28:19 UTC** (21:28:19 Melbourne). Recorded window 11m 59s includes tools and waits; active work and permission/tool wait split unrecorded.
+
+## FAKE FLUENT — adventurous D–G exploration, 3 December 2026
+
+**Current priority: human creative review of seven concepts.** User preferred A/B but found A–C insufficiently strange; requested D BIG MOUTH ENERGY, E ALL YOU CAN SPEAK, F JAPANESE AFTER DARK, G QUESTIONABLE GOODS. This is **human creative correction round 1**; no production direction or final acceptance approved. [Comparison, prompts and evidence](../explorations/fake-fluent/README.md).
+
+- Four new interactive worlds with original generated hero artwork: pop-art mouths/speech balloon, surreal restaurant/menu, retro TV/channel switching/fictional advert, live product packages/vending shelf/phrase receipt. Desktop/mobile and revealed mobile previews; seven-concept comparison. G selects four products, F selects three channels; each changes the phrase and moves focus/scroll to the result.
+- Exact original 40 phrases retained. Public Button reused after native Storybook MCP discovery/Docs and source verification. New local learning hook/controls serve D–G without refactoring A–C or shared APIs. Semantic roles locally scoped; no dependency or stack changes. Imagegen/frontend-design/website-builder/ponytail applied.
+- Preservation: A–C source, illustrations, stylesheet, phrase data and six preview PNGs match SHA-256 baseline; raw round-one snapshot retained. Only the exploration entry routes to new files/comparison. Production src, package files, shared exports/APIs, CI and Storybook unchanged.
+- Fresh browser verification: **350 assertions passed** in Chromium; seven routes, all 40 phrases at 320px for every new world, five widths (320/375/768/1024/1440), learning interactions, channel/product selection, audio fallback/invocation, local persistence/empty/invalid storage, keyboard and challenge focus. Original routes regression-checked; all seven desktop/mobile previews loaded. Screenshots visually reviewed.
+- Fresh full starter verification: lint, tsc -b, strict exploration type check, isolated exploration build, npm test (**26 files/68 tests, 9.74s**), coverage (**68 tests, 12.02s; 96.99/92.24/97.61/98.30%** statements/branches/functions/lines), production build, Storybook build and final lint passed. Existing MDX-glob/chunk warnings retained. Coverage measures starter source, not these isolated prototypes. CI YAML reviewed; no remote run.
+- Technical/visual retries: D mobile headline initially overflowed at 320px; restored a three-line composition, then passed. Mobile product/channel selection initially left results off-screen; added result focus/scroll. G revealed screenshot captured focus-only skip link; normalised focus/scroll for preview capture and reran. Initial lint/type checks passed. Local server and Chromium/full-suite execution needed permission for sandbox restrictions; allowed execution used. No packages installed and no checks weakened. Storybook MCP exposes Docs only; story-instruction/preview/test tools unavailable, no stories edited.
+- Four imagegen outputs copied into round-two/assets; exact prompts/provenance saved in artwork-prompts.json. Large concept PNGs total ~9.2 MB; optimisation deferred until selection. Commercial name/assets clearance, audible voice output, teacher review, non-Chromium/physical devices and full accessibility audit remain unverified. No commit/push/deploy; production implementation not started.
+- Start recorded **2026-12-03 08:25:45 UTC** (19:25:45 Melbourne). Finish **2026-12-03 09:54:32 UTC** (20:54:32 Melbourne). Recorded window 1h 28m 47s includes tools and waits; active work versus permission/tool wait duration unrecorded; no productivity inference.
+
+## FAKE FLUENT — simplified creative exploration, 3 December 2026
+
+**Historical round-one checkpoint: three isolated prototypes awaiting review at that time.** The updated brief supersedes the earlier complex curriculum. No production direction is approved. Comparison and all evidence: [exploration README](../explorations/fake-fluent/README.md).
+
+- Built A **Mouth off**, B **The Small Talk Club**, C **The Confidence Department** with distinct composition, typography, original SVG illustrations and English copy. Same 40 everyday phrases and simple controls in each: reveal, previous/next, random, device Japanese audio, optional readings, local favourites and a three-scene conversation challenge. Desktop/mobile previews and comparison included.
+- Reused public Button, existing Tailwind and semantic-token roles; scoped visual overrides and all new application files stay in explorations/fake-fluent. No shared components/APIs, starter source, package files, CI or Storybook files changed. Documentation-only handoff changes accompany the exploration.
+- Storybook MCP docs-list/Button docs-show succeeded; API/source/stories checked. Story instruction/preview/test tools referenced by MCP guidance are not exposed in this session; no stories edited. Browser checks and screenshot evidence used instead.
+- Fresh verification: **109 Chromium assertions passed**, all three concepts and 320/375/768/1024/1440px widths; long Japanese checked at 320px. Eight PNGs generated and desktop/mobile screenshots visually inspected. Repository lint (before/after isolated build), repository tsc -b, separate strict exploration type check and configured isolated Vite build passed. Existing full suite/coverage, production/Storybook builds and remote CI **not run**; previous baseline remains historical. CI YAML inspected.
+- Failures/retries: sandbox denied local port and Chromium startup; permission-granted retries succeeded (two initial permission requests; subsequent approved retries). Initial entry-file fast-refresh lint failed; separated App and entry, then passed. Explicit-file tsc needed TypeScript 6 ignoreConfig. Browser test fake voice was rejected by native utterance; test stub corrected. Found/fixed bureau heading overflow at 320px. Image assertion initially raced lazy loading; awaited decode. First isolated build omitted root config and emitted Tailwind warnings; reran with existing config successfully. No weakened checks or unresolved failed checks.
+- Visual self-review corrections: compact mobile headings, removed decorative-arrow/text overlap, separated bureau stamp/instructions, moved illustration caption off plate border. **Human design correction rounds: 0. Creative approval and final acceptance pending.** No packages installed; no commit, push or deployment.
+- Limitations: audio invocation/fallback checked with a stub, not audible output; Japanese voice availability depends on device. Teacher review, other browsers/devices, screen readers, full accessibility audit and commercial name clearance pending. Prototype content/art are original drafts. Favourites are browser-local; data may be lost if browser storage is cleared.
+- Session start: **2026-12-03 04:30:56 UTC** (15:30:56 Melbourne, first recorded timestamp; initial reads preceded it). Finish: **2026-12-03 04:48:50 UTC** (15:48:50 Melbourne). Recorded window 17m 54s, including tools and waits; active work/human permission wait split unrecorded. No productivity claim.
+
+## Inherited starter status — historical baseline
 
 **Phases 2, 3 and 4.2 are complete. ODD BEAN and Meridian have final human approval and successful GitHub CI by user report. Approved starter refinement is implemented, with final review pending; Contemporary Art Gallery has not started.** This starter retains 16 shared components, 68 stories and 21 Docs pages. See the [latest refinement record](#approved-starter-refinement--2-december-2026) and [roadmap](ROADMAP.md).
 
@@ -343,4 +764,4 @@ Implementation/review window finished **2026-12-01 21:54:45 UTC** (2 Dec 08:54:4
 
 ## Next task
 
-Human review of the ten-file starter refinement. After approval, Contemporary Art Gallery is the next independent project; do not start it or commit/push/deploy without authorisation. Recheck residual dependencies by 9 December 2026 or the earlier trigger in DEPENDENCY_REVIEW.md.
+The owner has formally approved FAKE FLUENT as a completed portfolio project. Review the prepared GitHub Desktop file selection and commit only after the owner confirms. Approved design and curriculum remain frozen; Firefox native speech and the documented limits remain accepted and open. Do not install packages or browsers, commit, push or deploy. Inherited starter/Gallery tasks remain separate; dependency follow-up remains recorded in DEPENDENCY_REVIEW.md.

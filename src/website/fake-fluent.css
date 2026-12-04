@@ -1,0 +1,287 @@
+/* FAKE FLUENT — One Rice Ball (approved and frozen 4 December 2026).
+   Consolidated from the approved prototype stylesheets, in their original cascade order so rendering is unchanged:
+   1. learning surfaces (kit.css), 2. rice ball base (onigiri.css), 3. refined layer (onigiri-refined.css),
+   4. romaji font correction (curriculum.css, approved typography exception). Scoped under .cf-root / .og. */
+
+/* 1. Learning surfaces */
+.cf-root { min-height: 100dvh; overflow-x: clip; }
+.cf-root *, .cf-root *::before, .cf-root *::after { box-sizing: border-box; }
+:where(.cf-root) button { font: inherit; color: inherit; cursor: pointer; }
+.cf-root :focus-visible { outline: 3px solid var(--cf-focus, #111); outline-offset: 3px; }
+
+.cf-skip { position: absolute; left: 1rem; top: -4rem; z-index: 50; padding: .6rem 1rem; background: #111; color: #fff; }
+.cf-skip:focus { top: 1rem; }
+
+.cf-stack { display: grid; gap: .15em; justify-items: inherit; text-align: inherit; }
+.cf-kana { font-size: 1em; line-height: 1.25; overflow-wrap: anywhere; }
+.cf-romaji { font-size: .42em; letter-spacing: .02em; font-style: italic; line-height: 1.3; }
+.cf-english { font-size: .36em; line-height: 1.3; }
+
+.cf-status { min-height: 1.4em; margin: 0; font-size: .85rem; }
+
+.cf-practice h2 { margin: 0; }
+.cf-practice p { margin: 0; }
+.cf-options { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.cf-options li { display: flex; gap: .5rem; align-items: stretch; }
+.cf-options .cf-option { flex: 1; text-align: left; font-size: 1.5rem; justify-items: start; }
+.cf-options .cf-option .cf-stack { justify-items: start; }
+.cf-feedback { min-height: 1.5em; }
+
+.cf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-root *, .cf-root *::before, .cf-root *::after {
+    animation-duration: 1ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important;
+  }
+}
+
+/* 2. Rice ball base */
+.og {
+  --og-bg: #f4a68b;
+  --og-nori: #16241c;
+  --og-rice: #fffaf0;
+  --og-red: #d92a1c;
+  --og-yellow: #ffd23f;
+  --cf-focus: var(--og-nori);
+  background-color: var(--og-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 22l5 9h-10z' fill='none' stroke='%2316241c' stroke-opacity='.12' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E");
+  color: var(--og-nori);
+  font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', system-ui, sans-serif;
+}
+.og h1, .og h2, .og-logo, .og-num, .og-label-en, .og .cf-kana, .og-svg text {
+  font-family: 'Dela Gothic One', 'Hiragino Sans', 'Arial Black', sans-serif; font-weight: 400;
+}
+
+/* Header — reads like the band printed across a wrapper. */
+.og-top { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; padding: 1rem clamp(1rem, 4vw, 3rem); border-bottom: 3px solid var(--og-nori); }
+.og-logo { display: grid; line-height: .86; font-size: 1.35rem; color: var(--og-nori); text-decoration: none; letter-spacing: .02em; }
+.og-logo span:last-child { color: var(--og-red); }
+.og-tagline { margin: 0; flex: 1 1 14rem; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.og-top-tools { display: flex; gap: .6rem; align-items: center; }
+.og-counter { font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+.og-chip {
+  border: 2px solid var(--og-nori); background: var(--og-rice); border-radius: 999px; padding: .5rem .95rem; min-height: 44px;
+  font-size: .85rem; font-weight: 700; box-shadow: 3px 3px 0 var(--og-nori); transition: transform .15s, box-shadow .15s;
+}
+.og-chip:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--og-nori); }
+.og-chip[aria-pressed='true'] { background: var(--og-yellow); }
+.og-chip:disabled, .og-step:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Stage — instructions | the object | the label. */
+.og-stage { display: grid; gap: 2rem; padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem); align-items: center; }
+@media (min-width: 1000px) { .og-stage { grid-template-columns: minmax(250px, 1fr) minmax(380px, 560px) minmax(230px, 1fr); } }
+.og-intro h1 { margin: 0; font-size: clamp(2.4rem, 5.2vw, 4.6rem); line-height: .95; letter-spacing: -.01em; }
+.og-intro > p { margin: 1rem 0 1.5rem; max-width: 30ch; font-size: 1.02rem; line-height: 1.55; }
+
+.og-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.og-step {
+  width: 100%; display: flex; align-items: center; gap: .9rem; padding: .6rem 1rem .6rem .6rem; min-height: 64px; text-align: left;
+  background: var(--og-rice); border: 3px solid var(--og-nori); border-radius: 14px; box-shadow: 5px 5px 0 var(--og-nori);
+  transition: transform .15s, box-shadow .15s;
+}
+.og-step:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--og-nori); }
+.og-step:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--og-nori); }
+.og-step strong { display: block; font-size: 1.25rem; letter-spacing: .04em; text-transform: uppercase; }
+.og-step small { display: block; font-size: .85rem; }
+.og-num { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--og-red); color: var(--og-rice); font-size: 1.35rem; }
+.og-steps li:first-child .og-step[aria-expanded='true'] .og-num { background: var(--og-nori); }
+.og-status { margin-top: 1rem; font-weight: 700; }
+
+/* The rice ball. Overlays are positioned in percentages of the SVG viewBox. */
+.og-ball-wrap { display: grid; place-items: center; min-height: 0; }
+.og-ball { position: relative; margin: 0; width: min(100%, 560px); aspect-ratio: 1; animation: og-arrive .7s cubic-bezier(.2, 1.4, .4, 1) both; }
+.og-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.og-shadow { fill: var(--og-nori); opacity: .18; }
+.og-rice { fill: var(--og-rice); stroke: var(--og-nori); stroke-width: 4; }
+.og-grains ellipse { fill: none; stroke: var(--og-nori); stroke-opacity: .16; stroke-width: 2; }
+.og-nori { fill: var(--og-nori); }
+.og-face circle { fill: var(--og-nori); }
+.og-mouth { fill: var(--og-red); stroke: var(--og-nori); stroke-width: 4; stroke-linecap: round; }
+.og-filling .cf-kana { letter-spacing: .04em; }
+.og-nori-line { stroke: #2d4436; stroke-width: 2; stroke-dasharray: 3 9; }
+.og-film path:first-child { fill: rgb(255 255 255 / .34); stroke: var(--og-nori); stroke-width: 2.5; stroke-dasharray: 2 0; }
+.og-glint { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; opacity: .7; }
+.og-corner { fill: var(--og-rice); stroke: var(--og-red); stroke-width: 3; }
+.og-film text, .og-strip text { text-anchor: middle; font-size: 18px; fill: var(--og-red); }
+.og-strip text { fill: var(--og-rice); font-size: 20px; }
+.og-strip rect, .og-strip path { fill: var(--og-red); }
+.og-film, .og-strip { transform-box: fill-box; transform-origin: 50% 0; transition: transform .55s cubic-bezier(.5, 0, .3, 1), opacity .4s .15s; }
+.og-film-l.is-off { transform: translate(-46%, 6%) rotate(-14deg); opacity: 0; transition-delay: .18s; }
+.og-film-r.is-off { transform: translate(46%, 6%) rotate(14deg); opacity: 0; transition-delay: .26s; }
+.og-strip.is-off { transform: translateY(70%) rotate(6deg); opacity: 0; }
+.og-bites circle { fill: var(--og-bg); transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .18s; }
+.og-bites.is-on circle { transform: scale(1); }
+.og-bites.is-on circle:nth-child(2) { transition-delay: .1s; }
+.og-bites.is-on circle:nth-child(3) { transition-delay: .2s; }
+.og-ball.is-eaten { animation: og-leave .32s .3s ease-in forwards; }
+
+.og-tab { position: absolute; left: 46%; top: 0; width: 8%; height: 16%; border: 0; background: transparent; cursor: grab; }
+.og-ball.is-open .og-tab { cursor: pointer; }
+.og-label {
+  position: absolute; left: 50%; top: 26%; translate: -50% 0; width: 54%; padding: .6rem .7rem .7rem; text-align: center;
+  background: var(--og-rice); border: 3px solid var(--og-red); border-radius: 10px; rotate: -3deg; display: grid; gap: .2rem;
+  box-shadow: 0 0 0 4px var(--og-rice), 0 0 0 6px var(--og-nori); container-type: inline-size;
+}
+.og-label-kicker { font-size: .68rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--og-red); }
+.og-label-en { font-size: clamp(.95rem, 11cqi, 1.9rem); line-height: 1.05; overflow-wrap: anywhere; }
+
+.og-filling {
+  position: absolute; left: 15%; right: 15%; top: 57%; bottom: 9%; display: grid; place-items: center; text-align: center;
+  color: var(--og-rice); container-type: size;
+}
+.og-filling .cf-stack { justify-items: center; animation: og-pop .5s .35s both; }
+.og-filling .cf-kana { font-size: min(15cqi, 34cqh); line-height: 1.1; }
+.og-filling [data-length='mid'] .cf-kana { font-size: min(10cqi, 26cqh); }
+.og-filling [data-length='long'] .cf-kana { font-size: min(7.2cqi, 20cqh); }
+.og-filling .cf-romaji { font-size: clamp(.72rem, 5.4cqi, 1.15rem); color: var(--og-yellow); font-style: normal; font-weight: 700; }
+.og-filling .cf-english { font-size: clamp(.72rem, 5cqi, 1.05rem); opacity: .9; }
+
+.og-sticker {
+  position: absolute; left: 12%; top: 34%; display: grid; place-items: center; width: 17%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--og-yellow); border: 3px solid var(--og-nori); rotate: -14deg; font-weight: 900; font-size: clamp(.7rem, 2.6vw, 1rem); letter-spacing: .06em;
+}
+
+.og-empty { max-width: 24rem; text-align: center; display: grid; gap: 1rem; justify-items: center; padding: 3rem 1.5rem; background: var(--og-rice); border: 3px dashed var(--og-nori); border-radius: 50% 50% 18px 18px; }
+.og-empty h2 { margin: 0; font-size: 1.5rem; }
+.og-empty p { margin: 0; }
+
+/* Label panel */
+.og-info { display: grid; gap: 1rem; align-content: center; }
+.og-note { background: var(--og-rice); border: 3px solid var(--og-nori); border-radius: 4px; padding: 1rem 1.1rem; position: relative; }
+.og-note h2 { margin: 0 0 .4rem; font-size: .95rem; letter-spacing: .06em; text-transform: uppercase; color: var(--og-red); }
+.og-note h2 span { font-family: 'Zen Kaku Gothic New', system-ui, sans-serif; font-weight: 700; font-size: .72rem; color: var(--og-nori); text-transform: none; letter-spacing: 0; }
+.og-note p { margin: 0; font-size: 1.05rem; line-height: 1.45; }
+.og-usage { background: var(--og-yellow); }
+.og-usage h2 { color: var(--og-nori); }
+.og-tools { display: flex; flex-wrap: wrap; gap: .6rem; }
+.og-small { margin: 0; font-size: .74rem; line-height: 1.5; max-width: 34ch; }
+
+/* The shelf: 40 tiny rice balls. */
+.og-shelf-wrap { padding: 1.5rem clamp(1rem, 4vw, 3rem) 2rem; border-top: 3px solid var(--og-nori); background: var(--og-rice); }
+.og-shelf-wrap h2 { margin: 0 0 1rem; font-size: 1.2rem; }
+.og-shelf-wrap h2 span { font-family: 'Zen Kaku Gothic New', system-ui, sans-serif; font-weight: 700; font-size: .8rem; margin-left: .5rem; letter-spacing: .04em; }
+.og-shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: .5rem .35rem; }
+.og-shelf button {
+  position: relative; width: 100%; aspect-ratio: 1; border: 0; padding: 0; background: none; display: grid; place-items: end center;
+  transition: transform .15s;
+}
+.og-shelf button::before {
+  content: ''; position: absolute; inset: 6% 4% 0; background: var(--og-rice); border: 2.5px solid var(--og-nori);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 30%;
+}
+.og-shelf button::before { clip-path: none; border: 0; background:
+  linear-gradient(var(--og-nori), var(--og-nori)) bottom / 100% 42% no-repeat,
+  var(--og-rice);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath d='M20 1c3 0 5 2 7 5l11 21c3 5 0 8-5 8H7c-5 0-8-3-5-8L13 6c2-3 4-5 7-5z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.og-shelf button span { position: relative; color: var(--og-rice); font-weight: 900; font-size: .78rem; padding-bottom: 8%; }
+.og-shelf button:hover { transform: translateY(-3px); }
+.og-shelf button[aria-current='true'] { transform: translateY(-6px) scale(1.12); }
+.og-shelf button[aria-current='true']::before { background: linear-gradient(var(--og-red), var(--og-red)) bottom / 100% 42% no-repeat, var(--og-rice); }
+.og-shelf button.is-kept::after { content: ''; position: absolute; top: 18%; right: 14%; width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--og-yellow); border: 2px solid var(--og-nori); }
+
+/* Practice */
+.og-practice { padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem); display: grid; gap: .9rem; max-width: 760px; margin: 0 auto; }
+.og-practice h2 { font-size: clamp(2rem, 5vw, 3rem); }
+.og-practice .cf-scene { font-size: 1.15rem; font-weight: 700; }
+.og-practice .cf-scene span { display: inline-block; margin-right: .5rem; padding: .1rem .55rem; background: var(--og-nori); color: var(--og-rice); border-radius: 999px; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; }
+.og-practice .cf-option, .og-practice .cf-listen { background: var(--og-rice); border: 3px solid var(--og-nori); border-radius: 14px; color: var(--og-nori); box-shadow: 4px 4px 0 var(--og-nori); }
+.og-practice .cf-option { padding: .8rem 1rem; font-size: 1.6rem; }
+.og-practice .cf-option .cf-kana { font-family: 'Dela Gothic One', 'Hiragino Sans', sans-serif; }
+.og-practice .cf-option[aria-pressed='true'] { background: var(--og-yellow); }
+.og-practice .cf-listen { font-weight: 700; }
+.og-practice .cf-feedback { font-weight: 700; font-size: 1.05rem; }
+.og-practice .cf-next { justify-self: start; background: var(--og-red); color: var(--og-rice); border-radius: 999px; font-weight: 700; }
+
+.og-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 1.5rem clamp(1rem, 4vw, 3rem); border-top: 3px solid var(--og-nori); font-weight: 700; }
+.og-foot p { margin: 0; }
+.og-foot a { color: var(--og-nori); }
+
+@keyframes og-arrive { from { transform: translateY(-40%) rotate(-8deg); opacity: 0; } 60% { transform: translateY(2%) scale(1.03, .96); opacity: 1; } }
+@keyframes og-leave { to { transform: translateY(30%) scale(.6); opacity: 0; } }
+@keyframes og-pop { from { transform: scale(.8); opacity: 0; } }
+
+@media (max-width: 999px) {
+  .og-intro { text-align: left; }
+  .og-intro > p { max-width: 40ch; }
+  .og-ball-wrap { order: -1; }
+  .og-steps { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  .og-step { flex-direction: column; text-align: center; gap: .35rem; padding: .7rem .3rem; }
+  .og-step strong { font-size: 1rem; }
+  .og-step small { font-size: .72rem; }
+  .og-intro h1 { font-size: clamp(2rem, 9vw, 3rem); }
+}
+
+/* 3. Refined layer: flavours, faces, readable kana, faster loop, Quick mode, keys */
+
+/* 1. Four packaging flavours. Same three-ink print, different field and filling colour. */
+.og2 { transition: background-color .35s; }
+.og2-salmon { --og-bg: #f4a68b; --og2-tint: #ffd9cc; }
+.og2-ume { --og-bg: #eda7b8; --og-red: #c21a45; --og2-tint: #f8d3dd; }
+.og2-tuna-mayo { --og-bg: #f2d27e; --og2-tint: #fbecc0; }
+.og2-kombu { --og-bg: #afcca0; --og-red: #c9301f; --og2-tint: #dcebd3; }
+.og2 .og-label-kicker { letter-spacing: .1em; }
+
+/* 2. Faces: small expression changes once unwrapped. */
+.og2 .og-face { stroke: var(--og-nori); }
+.og2 .og-face circle { stroke: none; }
+.og2 .og2-shine { fill: var(--og-rice); }
+.og2 .og2-line { fill: none; stroke: var(--og-nori); stroke-width: 5; stroke-linecap: round; }
+.og2 .og2-blush ellipse { fill: var(--og-red); opacity: .22; stroke: none; }
+.og2 .og2-z { font-size: 22px; fill: var(--og-nori); stroke: none; }
+.og2 .og2-drop { fill: #7cc4e6; stroke: var(--og-nori); stroke-width: 2; }
+.og2 .og-face { transform-box: fill-box; transform-origin: center; }
+.og2 .is-open .og-face { animation: og2-react .45s .3s both; }
+
+/* 3. Readable language stack for absolute beginners: rounded gothic kana, upright bold romaji, more room. */
+.og2 .og-filling { left: 12%; right: 12%; top: 57%; bottom: 8%; }
+.og2 .og-filling .cf-stack { gap: .3em; animation-delay: .2s; }
+@media (prefers-reduced-motion: reduce) { .og2 *, .og2 *::before, .og2 *::after { animation-delay: 0s !important; } }
+.og2 .og-filling .cf-kana, .og2 .og-practice .cf-option .cf-kana {
+  font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', sans-serif; font-weight: 700; letter-spacing: .06em;
+}
+.og2 .og-filling .cf-kana { font-size: min(14cqi, 36cqh); line-height: 1.15; }
+.og2 .og-filling [data-length='mid'] .cf-kana { font-size: min(10cqi, 27cqh); }
+.og2 .og-filling [data-length='long'] .cf-kana { font-size: min(8.2cqi, 21cqh); }
+.og2 .og-filling .cf-romaji { font-size: clamp(.9rem, 6cqi, 1.3rem); color: #ffe27a; font-weight: 700; letter-spacing: .03em; }
+.og2 .og-filling .cf-english { font-size: clamp(.85rem, 5.4cqi, 1.1rem); opacity: 1; }
+.og2 .og-practice .cf-option .cf-romaji { font-style: normal; font-weight: 700; }
+
+/* 4. Faster loop: shorter arrival and eating, near-instant in quick mode. */
+.og2 .og-ball { animation-duration: .45s; }
+.og2 .og-ball.is-eaten { animation: og-leave .2s .14s ease-in forwards; }
+.og2 .og-bites circle { transition-duration: .1s; }
+.og2 .og-bites.is-on circle:nth-child(2) { transition-delay: .05s; }
+.og2 .og-bites.is-on circle:nth-child(3) { transition-delay: .1s; }
+.og2.is-quick .og-ball { animation: og2-snap .18s ease-out both; }
+.og2.is-quick .og-filling .cf-stack { animation: none; }
+.og2-quick[aria-pressed='true'] { background: var(--og-nori); color: var(--og-rice); }
+.og2.is-quick .og-steps li:first-child .og-step:disabled { opacity: .55; }
+
+.og2-keys { margin: .9rem 0 0; font-size: .72rem; white-space: nowrap; font-weight: 700; display: flex; flex-wrap: nowrap; gap: .3rem; align-items: center; }
+.og2-keys kbd { display: inline-grid; place-items: center; min-width: 1.4rem; height: 1.4rem; padding: 0 .3rem; border: 2px solid var(--og-nori); border-radius: 5px; background: var(--og-rice); font: inherit; font-size: .75rem; box-shadow: 2px 2px 0 var(--og-nori); }
+.og2-keys kbd + kbd { margin-left: -.1rem; }
+.og2-tally { margin: 0; font-weight: 700; font-size: .9rem; }
+.og2-tally strong { font-weight: 900; color: var(--og-red); }
+
+/* Shelf hints at each flavour. */
+.og2 .og-shelf li { --og2-shelf: var(--og2-tint); }
+.og2 .og-shelf button::before { background: linear-gradient(var(--og-nori), var(--og-nori)) bottom / 100% 42% no-repeat, var(--og2-shelf); }
+.og2 .og-shelf button[aria-current='true']::before { background: linear-gradient(var(--og-red), var(--og-red)) bottom / 100% 42% no-repeat, var(--og2-shelf); }
+
+@keyframes og2-react { 40% { transform: scale(1.12); } }
+@keyframes og2-snap { from { transform: scale(.94); opacity: .4; } }
+
+@media (max-width: 999px) {
+  .og2-keys { display: none; }
+}
+
+.og2 .og-shelf button.is-kept::after { background: #ffd23f; }
+/* Long phrases on small screens: tighter leading instead of smaller type. */
+.og2 .og-filling [data-length='long'] { gap: .1em; }
+.og2 .og-filling [data-length='long'] .cf-kana { line-height: 1.1; }
+.og2 .og-filling [data-length='long'] .cf-romaji, .og2 .og-filling [data-length='long'] .cf-english { line-height: 1.2; }
+
+/* 4. Approved typography exception: Hepburn macrons sit above their letters (Figtree has precomposed ā/ō) */
+.og2 .cf-romaji { font-family: 'Figtree', 'Zen Kaku Gothic New', 'Hiragino Sans', system-ui, sans-serif; }

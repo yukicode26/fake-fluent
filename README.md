@@ -1,10 +1,32 @@
-# React Design System
+# FAKE FLUENT
 
 ## Project overview
 
-A small design system built to practise creating reusable, accessible React components. It includes shared design tokens, component documentation in Storybook, and example forms that show how the components work together.
+A Japanese phrase-learning portfolio project built with React, TypeScript and the included design system. Forty short phrases use the approved One Rice Ball design, hiragana, romaji, device speech, favourites and conversation practice.
+
+**Completed and formally human-approved on 4 December 2026.** The owner approved the production design, curriculum and interactions after independent review, four targeted corrections and cross-browser verification. The documented Firefox native speech limitation and remaining verification limits are accepted for this portfolio release. See [the approval and verification record](docs/PROGRESS.md).
 
 [Storybook](#storybook-and-examples) · [Component guide](docs/component-guide.md) · [Design tokens](#design-tokens) · [Testing and CI](#testing) · [Reuse](#reusing-the-components) · [AI development rules](AGENTS.md) · [Roadmap](docs/ROADMAP.md) · [Progress](docs/PROGRESS.md)
+
+## Portfolio release and verification
+
+Chromium and Playwright WebKit passed the tested learning and native speech lifecycle checks. Firefox passed the non-audio learning checks; native cancellation/replay failed in the tested macOS environment. Audio has a 12-second total deadline and accessible recovery guidance, with no further native audio requests after a detected stall during that page visit. **The Firefox engine issue is not resolved.** Playwright WebKit is not physical iOS Safari testing, and automated speech tests do not approve pronunciation.
+
+The standard quality gates are listed under [Testing](#testing). After `npm run build`, run production verification:
+
+```bash
+node scripts/verify-fake-fluent.mjs --browser=chromium
+node scripts/verify-fake-fluent.mjs --browser=webkit
+node scripts/verify-fake-fluent.mjs --browser=firefox
+```
+
+Install the required browser binaries with the existing locked Playwright version (`npm exec --no -- playwright install chromium firefox webkit`). The strict Firefox native speech gate remains a real failure in the affected environment; acceptance of the limitation does not turn it into a pass.
+
+For approved-reference comparisons, keep `npm exec --no -- vite --host 127.0.0.1 --port 5180 --strictPort` running in a second terminal and append `--shots` to a production verification command. Screenshots go to OS temporary storage. The approved reference is `explorations/claude-fake-fluent/curriculum-wakaranai.html`. Its source dependencies and frozen manifest are included; its historical prototype can use third-party fonts, while production fonts are self-hosted with OFL notices.
+
+Public-checkout checks include the production suite, standard tests/coverage/builds, `explorations/claude-fake-fluent/verify.mjs`, `verify-refined.mjs` and frozen SHA-256 verification. **Historical private-only archive:** the earlier, rejected recording preview (`curriculum.html` / `curriculum.tsx`), `verify-curriculum.mjs`, `voice-compare.html` and audio-processing scripts remain only in the owner's local exploration archive and are excluded from this public commit. The historical real-recording tests require private `audio/51-wakannai.m4a`. Do not substitute a fake recording, mark those checks passed, or publish the original. The approved wakaranai reference and production app do not require recordings. The historical intermittent curriculum test failure remains unexplained.
+
+The [commit selection list](docs/COMMIT-ALLOWLIST.txt) contains **181 pending files** (6 modified tracked files and 175 new files). With the existing tracked base, the proposed checkout contains **258 files**, including tooling, components, package/lockfile and `.github/workflows/ci.yml`. In GitHub Desktop, uncheck all changes, then select only paths in that list. Leave the 65 other untracked archive/experiment files unchecked; do not discard them. Private recordings are ignored and must remain excluded. Exclude build output, coverage, dependency caches and OS-temp artifacts. Recommended message: `feat: complete FAKE FLUENT portfolio project`. See [dependency risks](docs/DEPENDENCY_REVIEW.md); the known development findings remain open.
 
 ## Quick Start
 
@@ -18,7 +40,7 @@ npm run dev
 
 In a second terminal, run `npm run storybook`. With Storybook running, open a third terminal at the same root and run `codex`; check `/mcp` and `/skills`.
 
-- **New website starter:** follow the [project starter guide](docs/project-starter.md) for GitHub template setup, GitHub Desktop, branding, content boundaries, and verification. The default app is a development showcase, not a client website.
+- **New website starter:** follow the [project starter guide](docs/project-starter.md) for GitHub template setup, GitHub Desktop, branding, content boundaries, and verification. This checkout now opens FAKE FLUENT; the original component showcase remains in Storybook.
 - **Design system reuse:** see [Reusing the components](#reusing-the-components) to bring the components and tokens into an existing application. This repository is private as an npm package; template use does not require publishing a package.
 
 The starter passed separate-repository verification (Phase 3.4). Phase 4.2 refinements are implemented but await practical validation in the next independent website project. Template copies do not automatically receive later template changes.
@@ -133,7 +155,7 @@ npm test -- --project=logic
 npm test -- --project=storybook
 ```
 
-The starter has no permanent pure logic tests yet. A logic-only run exits nonzero when none exist; the full run still executes the existing browser suite. Do not use `--passWithNoTests` to hide missing tests.
+FAKE FLUENT has pure logic tests for curriculum, navigation, storage and speech. Standard test and coverage commands run both logic and Storybook projects. Do not use `--passWithNoTests` to hide missing tests.
 
 Run only the `LoginForm` stories:
 

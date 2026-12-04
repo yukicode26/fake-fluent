@@ -1,0 +1,32 @@
+/* Shared, concept-neutral learning surfaces. Each world restyles these under its own root class. */
+.cf-root { min-height: 100dvh; overflow-x: clip; }
+.cf-root *, .cf-root *::before, .cf-root *::after { box-sizing: border-box; }
+:where(.cf-root) button { font: inherit; color: inherit; cursor: pointer; }
+.cf-root :focus-visible { outline: 3px solid var(--cf-focus, #111); outline-offset: 3px; }
+
+.cf-skip { position: absolute; left: 1rem; top: -4rem; z-index: 50; padding: .6rem 1rem; background: #111; color: #fff; }
+.cf-skip:focus { top: 1rem; }
+
+.cf-stack { display: grid; gap: .15em; justify-items: inherit; text-align: inherit; }
+.cf-kana { font-size: 1em; line-height: 1.25; overflow-wrap: anywhere; }
+.cf-romaji { font-size: .42em; letter-spacing: .02em; font-style: italic; line-height: 1.3; }
+.cf-english { font-size: .36em; line-height: 1.3; }
+
+.cf-status { min-height: 1.4em; margin: 0; font-size: .85rem; }
+
+.cf-practice h2 { margin: 0; }
+.cf-practice p { margin: 0; }
+.cf-options { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.cf-options li { display: flex; gap: .5rem; align-items: stretch; }
+.cf-options .cf-option { flex: 1; text-align: left; font-size: 1.5rem; justify-items: start; }
+.cf-options .cf-option .cf-stack { justify-items: start; }
+.cf-feedback { min-height: 1.5em; }
+
+.cf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-root *, .cf-root *::before, .cf-root *::after {
+    animation-duration: 1ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important;
+  }
+}

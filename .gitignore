@@ -33,3 +33,7 @@ storybook-static
 *.sw?
 
 *storybook.log
+
+# FAKE FLUENT: the project owner's private voice recordings and experiments (copyright retained, not licensed for
+# publication). Kept locally as archives; never committed or deployed. See explorations/claude-fake-fluent/audio/COPYRIGHT.md.
+explorations/claude-fake-fluent/audio/**/*.m4a

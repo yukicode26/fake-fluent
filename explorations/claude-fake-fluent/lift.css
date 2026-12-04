@@ -1,0 +1,166 @@
+/* B — THE LIFT. A Showa department-store elevator: walnut, brushed bronze, amber dot-matrix, enamel directory. */
+.lf {
+  --lf-wall: #2b1411;
+  --lf-wall-2: #3d1c17;
+  --lf-bronze: #c7ae7f;
+  --lf-bronze-dark: #7c6340;
+  --lf-steel: #cfd2cf;
+  --lf-amber: #ffb22e;
+  --lf-cream: #f2e9d3;
+  --lf-ink: #241311;
+  --lf-red: #b3261e;
+  --cf-focus: var(--lf-amber);
+  color: var(--lf-cream);
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgb(255 190 90 / .18), transparent 60%),
+    repeating-linear-gradient(90deg, var(--lf-wall) 0 38px, var(--lf-wall-2) 38px 40px);
+  font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', system-ui, sans-serif;
+}
+.lf .cf-kana, .lf-directory, .lf-etch, .lf-practice h2, .lf-logo { font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif; }
+
+.lf-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 2rem; padding: 1rem clamp(1rem, 3vw, 2.5rem); border-bottom: 1px solid rgb(242 233 211 / .2); }
+.lf-logo { color: var(--lf-cream); text-decoration: none; font-weight: 800; font-size: 1.3rem; letter-spacing: .12em; }
+.lf-logo span { display: block; font-family: 'Zen Kaku Gothic New', system-ui, sans-serif; font-size: .7rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; opacity: .75; }
+.lf-top p { margin: 0; font-size: .85rem; letter-spacing: .04em; opacity: .85; }
+
+.lf-main { display: grid; gap: clamp(1.25rem, 3vw, 2.5rem); padding: clamp(1rem, 3vw, 2.5rem); align-items: start; }
+@media (min-width: 1150px) { .lf-main { grid-template-columns: 250px minmax(0, 1fr) 300px; } .lf-directory { order: -1; } }
+@media (min-width: 760px) and (max-width: 1149px) { .lf-main { grid-template-columns: minmax(0, 1fr) 290px; } .lf-directory { grid-column: 1 / -1; } }
+
+/* Indicator above the doors. */
+.lf-car { display: grid; justify-items: center; gap: 0; }
+.lf-indicator {
+  display: flex; align-items: center; gap: 1rem; min-width: min(100%, 400px); justify-content: center; margin-bottom: 1rem;
+  padding: .55rem 1.4rem; border-radius: 6px; background: #120806; border: 4px solid var(--lf-bronze-dark);
+  box-shadow: inset 0 0 18px #000, 0 0 0 2px var(--lf-bronze);
+  font-family: 'DotGothic16', ui-monospace, monospace; color: var(--lf-amber); text-shadow: 0 0 8px rgb(255 178 46 / .75);
+}
+.lf-floor { font-size: 2.1rem; min-width: 3ch; text-align: center; font-variant-numeric: tabular-nums; }
+.lf-arrow { width: 1ch; font-size: 1.3rem; animation: lf-blink .6s steps(2) infinite; }
+.lf-dept { font-size: .95rem; letter-spacing: .08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 20ch; }
+
+/* Shaft: frame, doors and the floor behind them. */
+.lf-shaft {
+  position: relative; width: 100%; max-width: 720px; aspect-ratio: 4 / 4.4; overflow: hidden;
+  border: 14px solid var(--lf-bronze-dark); border-bottom: 0; border-radius: 4px 4px 0 0;
+  box-shadow: inset 0 0 0 3px var(--lf-bronze), 0 30px 60px rgb(0 0 0 / .45);
+}
+@media (min-width: 1150px) { .lf-shaft { aspect-ratio: auto; height: min(68vh, 640px); } }
+.lf-floorroom {
+  position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr; justify-items: center; align-items: start;
+  padding: 6% 7% 7%; gap: 3%; color: var(--lf-ink);
+  background: linear-gradient(transparent 78%, rgb(0 0 0 / .18) 78% 79%, transparent 79%), var(--lf-room, #3c6b5c);
+}
+.lf-shaft[data-scene='door'] { --lf-room: #4f8f7a; }
+.lf-shaft[data-scene='eye'] { --lf-room: #e8b93f; }
+.lf-shaft[data-scene='cloud'] { --lf-room: #8fb6dd; }
+.lf-shaft[data-scene='bow'] { --lf-room: #e7a7a0; }
+.lf-shaft[data-scene='lifebuoy'] { --lf-room: #f08a3c; }
+.lf-shaft[data-scene='question'] { --lf-room: #b8a7e0; }
+.lf-shaft[data-scene='bag'] { --lf-room: #d7d36a; }
+.lf-scene-art { width: min(44%, 220px); fill: none; stroke: var(--lf-ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.lf-scene-art .lf-thin { stroke-width: 3; }
+.lf-scene-art .lf-fill { fill: var(--lf-ink); }
+.is-open .lf-scene-art { animation: lf-float 4s ease-in-out infinite alternate; }
+
+.lf-placard {
+  align-self: center; width: min(100%, 30rem); padding: clamp(1rem, 3vw, 1.6rem); text-align: center; justify-items: center;
+  display: grid; gap: .8rem; background: var(--lf-cream); border: 2px solid var(--lf-ink); box-shadow: 6px 6px 0 rgb(0 0 0 / .25);
+  container-type: inline-size; animation: lf-rise .5s .45s both;
+}
+.lf-placard .cf-stack { justify-items: center; font-size: clamp(1.6rem, 13cqi, 3.2rem); }
+.lf-placard [data-length='mid'] { font-size: clamp(1.3rem, 9cqi, 2.6rem); }
+.lf-placard [data-length='long'] { font-size: clamp(1.1rem, 6.4cqi, 2rem); }
+.lf-placard .cf-kana { font-weight: 800; }
+.lf-placard .cf-romaji { font-size: max(.95rem, .42em); color: var(--lf-red); }
+.lf-placard .cf-english { font-size: max(.9rem, .36em); }
+.lf-usage { margin: 0; padding-top: .7rem; border-top: 1px solid rgb(36 19 17 / .25); font-size: .88rem; line-height: 1.45; }
+
+.lf-door {
+  position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; display: flex; align-items: center;
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / .2), transparent 30%, rgb(0 0 0 / .12) 90%),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .07) 0 1px, transparent 1px 3px),
+    linear-gradient(var(--lf-bronze), #a88f62);
+  transition: transform .95s cubic-bezier(.65, 0, .35, 1);
+}
+.lf-door-l { left: 0; box-shadow: inset -2px 0 0 rgb(0 0 0 / .35); }
+.lf-door-r { right: 0; justify-content: flex-end; box-shadow: inset 2px 0 0 rgb(255 255 255 / .3); }
+.lf-shaft.is-open .lf-door-l { transform: translateX(-101%); }
+.lf-shaft.is-open .lf-door-r { transform: translateX(101%); }
+.lf-etch {
+  flex: none; width: 200%; padding: 0 8%; text-align: center; font-weight: 800; letter-spacing: .02em;
+  font-size: clamp(1.5rem, 6vw, 3.6rem); line-height: 1.05; color: #6f5835; text-shadow: 0 1px 0 rgb(255 255 255 / .45), 0 -1px 0 rgb(0 0 0 / .25);
+}
+.lf-sill { width: 100%; max-width: 720px; height: 16px; background: repeating-linear-gradient(90deg, #9a9c98 0 6px, #6e706c 6px 8px); border-top: 2px solid #e3e5e1; }
+.lf-aside { margin: 1rem 0 0; max-width: 46ch; text-align: center; font-size: 1rem; line-height: 1.5; font-style: italic; }
+.lf-aside span { display: block; font-style: normal; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--lf-amber); margin-bottom: .2rem; }
+
+/* Brushed steel control panel. */
+.lf-panel {
+  display: grid; gap: 1rem; padding: 1.1rem; border-radius: 10px; color: var(--lf-ink);
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / .1) 0 1px, transparent 1px 3px), linear-gradient(160deg, #e6e8e5, #a9aca8);
+  box-shadow: inset 0 0 0 2px #f5f6f4, 0 18px 40px rgb(0 0 0 / .45);
+}
+.lf-plate { font-size: .6rem; letter-spacing: .14em; text-align: center; padding: .35rem; border: 1px solid #7b7e7a; border-radius: 3px; }
+.lf-keys { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.lf-key {
+  display: flex; align-items: center; gap: .45rem; min-height: 44px; padding: .45rem .6rem; border-radius: 6px; font-size: .78rem; font-weight: 700; text-align: left;
+  color: var(--lf-ink); text-decoration: none; background: linear-gradient(#fbfbfa, #d2d4d0); border: 1px solid #6f726e; box-shadow: 0 2px 0 #6f726e;
+}
+.lf-key span { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--lf-ink); color: var(--lf-cream); font-size: .7rem; }
+.lf-key:active { transform: translateY(2px); box-shadow: none; }
+.lf-key[aria-pressed='true'], .lf-key[aria-expanded='true'] { background: linear-gradient(#ffe2a8, #ffc45c); }
+.lf-key:disabled { opacity: .5; cursor: wait; }
+.lf-key-wide { grid-column: 1 / -1; justify-content: center; font-size: .9rem; }
+.lf-alarm span { background: var(--lf-red); }
+.lf-status { color: var(--lf-ink); font-weight: 700; }
+.lf-buttons { list-style: none; margin: 0; padding: .9rem .5rem; display: grid; grid-template-columns: repeat(5, 1fr); gap: .55rem; justify-items: center; background: #1b1b1a; border-radius: 8px; }
+.lf-btn {
+  position: relative; width: 44px; height: 44px; border-radius: 50%; font-family: 'DotGothic16', ui-monospace, monospace; font-size: .95rem; color: #d8d8d4;
+  background: radial-gradient(circle at 40% 35%, #5b5b58, #2a2a28); border: 2px solid #8c8e8a; box-shadow: 0 2px 0 #000;
+}
+.lf-btn:hover { border-color: var(--lf-amber); }
+.lf-btn[aria-current='true'] { color: #1a0d05; background: radial-gradient(circle at 40% 35%, #ffe0a1, var(--lf-amber)); border-color: #fff3d6; box-shadow: 0 0 14px rgb(255 178 46 / .8); }
+.lf-btn.is-saved::after { content: '★'; position: absolute; top: -6px; right: -6px; font-size: .7rem; color: var(--lf-amber); }
+
+/* Enamel directory board. */
+.lf-directory { padding: 1.1rem; background: var(--lf-cream); color: var(--lf-ink); border: 6px double var(--lf-bronze-dark); border-radius: 4px; }
+.lf-directory h2 { margin: 0 0 .7rem; font-size: 1.7rem; font-weight: 800; letter-spacing: .1em; border-bottom: 2px solid var(--lf-ink); padding-bottom: .4rem; }
+.lf-directory h2 span { display: block; font-family: 'Zen Kaku Gothic New', system-ui, sans-serif; font-size: .65rem; letter-spacing: .3em; text-transform: uppercase; color: var(--lf-red); }
+.lf-directory ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.lf-directory li button {
+  width: 100%; display: grid; grid-template-columns: 4.6rem 1fr; column-gap: .6rem; padding: .55rem .3rem; text-align: left; background: none;
+  border: 0; border-bottom: 1px dotted rgb(36 19 17 / .4); color: var(--lf-ink);
+}
+.lf-directory li button:hover, .lf-directory li button[aria-current='true'] { background: rgb(179 38 30 / .1); }
+.lf-range { grid-row: span 2; font-family: 'DotGothic16', ui-monospace, monospace; color: var(--lf-red); font-size: 1rem; }
+.lf-name { font-weight: 800; font-size: 1.02rem; }
+.lf-note { font-family: 'Zen Kaku Gothic New', system-ui, sans-serif; font-size: .74rem; font-style: italic; opacity: .8; }
+.lf-remembered { margin: .8rem 0 0; font-size: .8rem; font-family: 'Zen Kaku Gothic New', system-ui, sans-serif; display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.lf-remembered button { min-height: 32px; padding: 0 .5rem; border: 1px solid var(--lf-ink); background: var(--lf-amber); border-radius: 3px; font-family: 'DotGothic16', monospace; }
+
+/* Intercom practice. */
+.lf-practice { margin: 1rem auto 3rem; width: min(100% - 2rem, 760px); padding: clamp(1.2rem, 4vw, 2.2rem); display: grid; gap: .9rem; background: #1b1b1a; border: 3px solid var(--lf-bronze-dark); border-radius: 12px; }
+.lf-practice h2 { font-size: 2rem; color: var(--lf-amber); font-family: 'DotGothic16', monospace; letter-spacing: .1em; }
+.lf-practice .cf-scene span { display: block; color: var(--lf-amber); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; }
+.lf-practice .cf-scene { font-size: 1.1rem; }
+.lf-practice .cf-prompt { font-weight: 700; }
+.lf-practice .cf-option, .lf-practice .cf-listen { background: var(--lf-cream); color: var(--lf-ink); border: 0; border-radius: 6px; }
+.lf-practice .cf-option[aria-pressed='true'] { background: var(--lf-amber); }
+.lf-practice .cf-option .cf-romaji { color: var(--lf-red); }
+.lf-practice .cf-next { justify-self: start; background: var(--lf-amber); color: var(--lf-ink); font-weight: 700; }
+.lf-practice .cf-feedback { color: var(--lf-amber); }
+
+.lf-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 1.25rem clamp(1rem, 3vw, 2.5rem); border-top: 1px solid rgb(242 233 211 / .2); font-size: .85rem; }
+.lf-foot p { margin: 0; }
+.lf-foot a { color: var(--lf-amber); }
+
+@keyframes lf-blink { 50% { opacity: .2; } }
+@keyframes lf-rise { from { transform: translateY(14px); opacity: 0; } }
+@keyframes lf-float { to { transform: translateY(-8px) rotate(2deg); } }
+
+@media (max-width: 759px) {
+  .lf-shaft { aspect-ratio: 3 / 4; border-width: 10px; }
+  .lf-etch { font-size: clamp(1.4rem, 9vw, 2.4rem); }
+}

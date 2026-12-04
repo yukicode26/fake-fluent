@@ -1,0 +1,5 @@
+/* Approved typography exception (4 December 2026): educational accuracy correction, not a redesign.
+   Zen Kaku Gothic New has no precomposed ā/ō, so Hepburn macrons rendered beside their letters.
+   Figtree (SIL OFL 1.1, latin + latin-ext) has them natively and matches the existing latin proportions.
+   Romaji only: size, weight, colour, spacing and the hiragana font are unchanged. */
+.og2 .cf-romaji { font-family: 'Figtree', 'Zen Kaku Gothic New', 'Hiragino Sans', system-ui, sans-serif; }
